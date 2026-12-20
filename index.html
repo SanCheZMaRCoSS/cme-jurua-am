@@ -43,149 +43,59 @@
     }
   </script>
   <style>
-    :root {
-      --font-scale: 1;
+    :root { --font-scale: 1; }
+    html { font-size: calc(16px * var(--font-scale)); scroll-behavior: smooth; }
+    body { font-family: 'Inter', system-ui, sans-serif; background-color: #f8fafc; color: #0f172a; overflow-x: hidden; }
+    h1, h2, h3, h4, .font-display { font-family: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif; }
+    *:focus-visible { outline: 3px solid #1d4ed8; outline-offset: 2px; border-radius: 6px; }
+    body.high-contrast { background-color: #000000 !important; color: #ffffff !important; }
+    body.high-contrast header, body.high-contrast nav, body.high-contrast footer, body.high-contrast .hc-card {
+      background-color: #0b1220 !important; color: #ffffff !important; border-color: #facc15 !important;
     }
-    html {
-      font-size: calc(16px * var(--font-scale));
-      scroll-behavior: smooth;
+    body.high-contrast .hc-muted { color: #e2e8f0 !important; }
+    body.high-contrast .hc-btn-primary { background-color: #facc15 !important; color: #000000 !important; border-color: #facc15 !important; }
+    body.dark-mode:not(.high-contrast) { background-color: #0b1120 !important; color: #e2e8f0 !important; }
+    body.dark-mode:not(.high-contrast) header, body.dark-mode:not(.high-contrast) nav,
+    body.dark-mode:not(.high-contrast) .hc-card, body.dark-mode:not(.high-contrast) #mobile-nav-drawer {
+      background-color: #111b31 !important; color: #e2e8f0 !important; border-color: #1e293b !important;
     }
-    body {
-      font-family: 'Inter', system-ui, sans-serif;
-      background-color: #f8fafc;
-      color: #0f172a;
-      overflow-x: hidden;
-    }
-    h1, h2, h3, h4, .font-display {
-      font-family: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
-    }
-    *:focus-visible {
-      outline: 3px solid #1d4ed8;
-      outline-offset: 2px;
-      border-radius: 6px;
-    }
-    /* High Contrast Mode */
-    body.high-contrast {
-      background-color: #000000 !important;
-      color: #ffffff !important;
-    }
-    body.high-contrast header,
-    body.high-contrast nav,
-    body.high-contrast footer,
-    body.high-contrast .hc-card {
-      background-color: #0b1220 !important;
-      color: #ffffff !important;
-      border-color: #facc15 !important;
-    }
-    body.high-contrast .hc-muted {
-      color: #e2e8f0 !important;
-    }
-    body.high-contrast .hc-btn-primary {
-      background-color: #facc15 !important;
-      color: #000000 !important;
-      border-color: #facc15 !important;
-    }
-    /* Dark Mode Theme (coexists with High Contrast) */
-    body.dark-mode:not(.high-contrast) {
-      background-color: #0b1120 !important;
-      color: #e2e8f0 !important;
-    }
-    body.dark-mode:not(.high-contrast) header,
-    body.dark-mode:not(.high-contrast) nav,
-    body.dark-mode:not(.high-contrast) .hc-card,
-    body.dark-mode:not(.high-contrast) #mobile-nav-drawer {
-      background-color: #111b31 !important;
-      color: #e2e8f0 !important;
-      border-color: #1e293b !important;
-    }
-    body.dark-mode:not(.high-contrast) footer {
-      background-color: #061326 !important;
-      color: #cbd5e1 !important;
-      border-color: #1e293b !important;
-    }
-    body.dark-mode:not(.high-contrast) .bg-white:not(.logo-tile) {
-      background-color: #111b31 !important;
-      color: #e2e8f0 !important;
-    }
-    body.dark-mode:not(.high-contrast) .bg-slate-50,
-    body.dark-mode:not(.high-contrast) .bg-slate-50\/80,
-    body.dark-mode:not(.high-contrast) .bg-slate-50\/70,
-    body.dark-mode:not(.high-contrast) .bg-slate-50\/60,
-    body.dark-mode:not(.high-contrast) .bg-slate-50\/50 {
-      background-color: #16223b !important;
-    }
-    body.dark-mode:not(.high-contrast) .bg-slate-100 {
-      background-color: #1e293b !important;
-      color: #e2e8f0 !important;
-    }
-    body.dark-mode:not(.high-contrast) .text-slate-900 {
-      color: #f8fafc !important;
-    }
-    body.dark-mode:not(.high-contrast) .text-slate-800,
-    body.dark-mode:not(.high-contrast) .text-slate-700 {
-      color: #cbd5e1 !important;
-    }
-    body.dark-mode:not(.high-contrast) .text-slate-600,
-    body.dark-mode:not(.high-contrast) .text-slate-500,
-    body.dark-mode:not(.high-contrast) .hc-muted {
-      color: #94a3b8 !important;
-    }
-    body.dark-mode:not(.high-contrast) .border-slate-200,
-    body.dark-mode:not(.high-contrast) .border-slate-200\/90,
-    body.dark-mode:not(.high-contrast) .border-slate-200\/80,
-    body.dark-mode:not(.high-contrast) .border-slate-100,
-    body.dark-mode:not(.high-contrast) .border-slate-300 {
-      border-color: #273552 !important;
-    }
+    body.dark-mode:not(.high-contrast) footer { background-color: #061326 !important; color: #cbd5e1 !important; border-color: #1e293b !important; }
+    body.dark-mode:not(.high-contrast) .bg-white:not(.logo-tile) { background-color: #111b31 !important; color: #e2e8f0 !important; }
+    body.dark-mode:not(.high-contrast) .bg-slate-50, body.dark-mode:not(.high-contrast) .bg-slate-50\/80,
+    body.dark-mode:not(.high-contrast) .bg-slate-50\/70, body.dark-mode:not(.high-contrast) .bg-slate-50\/60,
+    body.dark-mode:not(.high-contrast) .bg-slate-50\/50 { background-color: #16223b !important; }
+    body.dark-mode:not(.high-contrast) .bg-slate-100 { background-color: #1e293b !important; color: #e2e8f0 !important; }
+    body.dark-mode:not(.high-contrast) .text-slate-900 { color: #f8fafc !important; }
+    body.dark-mode:not(.high-contrast) .text-slate-800, body.dark-mode:not(.high-contrast) .text-slate-700 { color: #cbd5e1 !important; }
+    body.dark-mode:not(.high-contrast) .text-slate-600, body.dark-mode:not(.high-contrast) .text-slate-500, body.dark-mode:not(.high-contrast) .hc-muted { color: #94a3b8 !important; }
+    body.dark-mode:not(.high-contrast) .border-slate-200, body.dark-mode:not(.high-contrast) .border-slate-200\/90,
+    body.dark-mode:not(.high-contrast) .border-slate-200\/80, body.dark-mode:not(.high-contrast) .border-slate-100,
+    body.dark-mode:not(.high-contrast) .border-slate-300 { border-color: #273552 !important; }
     body.dark-mode:not(.high-contrast) input:not([type="checkbox"]):not([type="file"]),
-    body.dark-mode:not(.high-contrast) select,
-    body.dark-mode:not(.high-contrast) textarea {
-      background-color: #0b1120 !important;
-      color: #f1f5f9 !important;
-      border-color: #334155 !important;
+    body.dark-mode:not(.high-contrast) select, body.dark-mode:not(.high-contrast) textarea {
+      background-color: #0b1120 !important; color: #f1f5f9 !important; border-color: #334155 !important;
     }
-    body.dark-mode:not(.high-contrast) .bg-cmeGreen-50,
-    body.dark-mode:not(.high-contrast) .bg-cmeGreen-50\/70,
-    body.dark-mode:not(.high-contrast) .bg-cmeGreen-50\/80,
-    body.dark-mode:not(.high-contrast) .bg-cmeBlue-50,
-    body.dark-mode:not(.high-contrast) .bg-cmeBlue-50\/70,
-    body.dark-mode:not(.high-contrast) .bg-cmeBlue-50\/50 {
-      background-color: #13233f !important;
-      border-color: #1e3a5f !important;
+    body.dark-mode:not(.high-contrast) .bg-cmeGreen-50, body.dark-mode:not(.high-contrast) .bg-cmeGreen-50\/70,
+    body.dark-mode:not(.high-contrast) .bg-cmeGreen-50\/80, body.dark-mode:not(.high-contrast) .bg-cmeBlue-50,
+    body.dark-mode:not(.high-contrast) .bg-cmeBlue-50\/70, body.dark-mode:not(.high-contrast) .bg-cmeBlue-50\/50 {
+      background-color: #13233f !important; border-color: #1e3a5f !important;
     }
-    body.dark-mode:not(.high-contrast) .text-cmeGreen-900,
-    body.dark-mode:not(.high-contrast) .text-cmeGreen-800 {
-      color: #6ee7b7 !important;
-    }
-    body.dark-mode:not(.high-contrast) .text-cmeBlue-900,
-    body.dark-mode:not(.high-contrast) .text-cmeBlue-800,
-    body.dark-mode:not(.high-contrast) .text-cmeBlue-700 {
-      color: #7dd3fc !important;
-    }
+    body.dark-mode:not(.high-contrast) .text-cmeGreen-900, body.dark-mode:not(.high-contrast) .text-cmeGreen-800 { color: #6ee7b7 !important; }
+    body.dark-mode:not(.high-contrast) .text-cmeBlue-900, body.dark-mode:not(.high-contrast) .text-cmeBlue-800, body.dark-mode:not(.high-contrast) .text-cmeBlue-700 { color: #7dd3fc !important; }
     .tab-active {
       background: linear-gradient(135deg, #0f6b47 0%, #0c4a6e 100%);
       color: #ffffff !important;
       box-shadow: 0 4px 12px -2px rgba(12, 74, 110, 0.28);
     }
-    @media print {
-      .no-print {
-        display: none !important;
-      }
-      body {
-        background: #ffffff !important;
-        color: #000000 !important;
-      }
-    }
+    @media print { .no-print { display: none !important; } body { background: #ffffff !important; color: #000000 !important; } }
   </style>
 </head>
 <body class="min-h-screen flex flex-col bg-slate-50 text-slate-900">
 
-  <!-- Skip to Content Link for Accessibility -->
   <a href="#main-content" class="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 bg-cmeBlue-700 text-white px-4 py-2 rounded-lg font-semibold shadow-lg">
     Ir para o conteúdo principal
   </a>
 
-  <!-- Accessibility & Institutional Top Bar -->
   <div class="bg-cmeBlue-900 text-white text-xs sm:text-sm border-b border-cmeBlue-800 no-print">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2 flex flex-wrap items-center justify-between gap-2">
       <div class="flex items-center gap-2 text-sky-100">
@@ -194,127 +104,61 @@
       </div>
       <div class="flex flex-wrap items-center gap-1.5 sm:gap-2" role="region" aria-label="Ferramentas de acessibilidade">
         <span class="hidden md:inline text-sky-200 text-xs mr-1">Acessibilidade:</span>
-        <button id="btn-font-dec" type="button" aria-label="Diminuir tamanho da fonte" title="Diminuir fonte (A-)"
-          class="px-2.5 py-1 rounded-md bg-cmeBlue-800 hover:bg-cmeBlue-700 border border-sky-700/60 text-white font-semibold transition cursor-pointer">
-          A-
-        </button>
-        <button id="btn-font-reset" type="button" aria-label="Restaurar tamanho padrão da fonte" title="Fonte padrão (100%)"
-          class="px-2.5 py-1 rounded-md bg-cmeBlue-800 hover:bg-cmeBlue-700 border border-sky-700/60 text-white font-semibold transition cursor-pointer">
-          A
-        </button>
-        <button id="btn-font-inc" type="button" aria-label="Aumentar tamanho da fonte" title="Aumentar fonte (A+)"
-          class="px-2.5 py-1 rounded-md bg-cmeBlue-800 hover:bg-cmeBlue-700 border border-sky-700/60 text-white font-semibold transition cursor-pointer">
-          A+
-        </button>
-        <button id="btn-high-contrast" type="button" aria-pressed="false" aria-label="Alternar modo alto contraste"
-          class="px-2.5 py-1 rounded-md bg-cmeGreen-700 hover:bg-cmeGreen-600 border border-emerald-500/50 text-white font-semibold transition cursor-pointer flex items-center gap-1">
-          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
-            <circle cx="12" cy="12" r="9"></circle>
-            <path d="M12 3a9 9 0 0 0 0 18V3z"></path>
-          </svg>
+        <button id="btn-font-dec" type="button" aria-label="Diminuir tamanho da fonte" class="px-2.5 py-1 rounded-md bg-cmeBlue-800 hover:bg-cmeBlue-700 border border-sky-700/60 text-white font-semibold transition cursor-pointer">A-</button>
+        <button id="btn-font-reset" type="button" aria-label="Restaurar tamanho padrão da fonte" class="px-2.5 py-1 rounded-md bg-cmeBlue-800 hover:bg-cmeBlue-700 border border-sky-700/60 text-white font-semibold transition cursor-pointer">A</button>
+        <button id="btn-font-inc" type="button" aria-label="Aumentar tamanho da fonte" class="px-2.5 py-1 rounded-md bg-cmeBlue-800 hover:bg-cmeBlue-700 border border-sky-700/60 text-white font-semibold transition cursor-pointer">A+</button>
+        <button id="btn-high-contrast" type="button" aria-pressed="false" class="px-2.5 py-1 rounded-md bg-cmeGreen-700 hover:bg-cmeGreen-600 border border-emerald-500/50 text-white font-semibold transition cursor-pointer flex items-center gap-1">
           <span>Alto Contraste</span>
         </button>
-        <button id="btn-dark-mode" type="button" aria-pressed="false" aria-label="Alternar modo escuro"
-          class="px-2.5 py-1 rounded-md bg-cmeBlue-800 hover:bg-cmeBlue-700 border border-sky-500/50 text-white font-semibold transition cursor-pointer flex items-center gap-1">
-          <svg id="icon-moon" class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
-          </svg>
-          <svg id="icon-sun" class="w-3.5 h-3.5 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
-            <circle cx="12" cy="12" r="4"></circle>
-            <path stroke-linecap="round" d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
-          </svg>
+        <button id="btn-dark-mode" type="button" aria-pressed="false" class="px-2.5 py-1 rounded-md bg-cmeBlue-800 hover:bg-cmeBlue-700 border border-sky-500/50 text-white font-semibold transition cursor-pointer flex items-center gap-1">
           <span id="label-dark-mode">Modo Escuro</span>
         </button>
       </div>
     </div>
   </div>
 
-  <!-- Main Header -->
   <header class="bg-white border-b border-slate-200 shadow-sm sticky top-0 z-40 no-print">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5 flex items-center justify-between gap-4">
-      <!-- Brand / Official Logo -->
       <button type="button" data-tab="inicio" class="nav-trigger flex items-center gap-3.5 text-left group cursor-pointer min-w-0 rounded-2xl p-2 -m-2 border border-transparent hover:border-slate-200/90 hover:bg-slate-50/90 transition-all">
         <div class="logo-tile w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-white p-1.5 border border-slate-200 shadow-sm shrink-0 flex items-center justify-center overflow-hidden">
-          <img
-            src=""
-            data-cme-logo
-            alt="Logo oficial do Conselho Municipal de Educação de Juruá-AM"
-            class="w-full h-full object-contain"
-          />
+          <img src="" data-cme-logo alt="Logo oficial do Conselho Municipal de Educação de Juruá-AM" class="w-full h-full object-contain" />
         </div>
         <div class="min-w-0 rounded-2xl px-3.5 py-2 border border-slate-200/80 bg-slate-50/70 group-hover:border-cmeBlue-200 group-hover:bg-cmeBlue-50/50 transition-all">
           <div class="flex items-center gap-2 flex-wrap">
-            <span class="px-2 py-0.5 text-[11px] font-bold uppercase tracking-wider rounded-md bg-cmeGreen-100 text-cmeGreen-800">
-              Portal Institucional
-            </span>
+            <span class="px-2 py-0.5 text-[11px] font-bold uppercase tracking-wider rounded-md bg-cmeGreen-100 text-cmeGreen-800">Portal Institucional</span>
             <span class="text-xs font-semibold text-cmeBlue-700">Juruá • Amazonas</span>
           </div>
-          <h1 class="text-base sm:text-xl font-extrabold text-slate-900 tracking-tight group-hover:text-cmeBlue-700 transition truncate">
-            Conselho Municipal de Educação
-          </h1>
-          <p class="text-xs text-slate-600 hidden sm:block">
-            CME Juruá-AM • Normatização, Deliberação, Fiscalização e Controle Social da Educação
-          </p>
+          <h1 class="text-base sm:text-xl font-extrabold text-slate-900 tracking-tight group-hover:text-cmeBlue-700 transition truncate">Conselho Municipal de Educação</h1>
+          <p class="text-xs text-slate-600 hidden sm:block">CME Juruá-AM • Normatização, Deliberação, Fiscalização e Controle Social da Educação</p>
         </div>
       </button>
 
-      <!-- Desktop Quick Action -->
       <div class="hidden lg:flex items-center gap-2.5 shrink-0">
-        <button type="button" data-tab="servicos" class="nav-trigger px-3.5 py-2 rounded-xl text-sm font-semibold bg-cmeBlue-50 text-cmeBlue-800 hover:bg-cmeBlue-100 border border-cmeBlue-100 transition cursor-pointer">
-          Consultar Processo
-        </button>
+        <button type="button" data-tab="servicos" class="nav-trigger px-3.5 py-2 rounded-xl text-sm font-semibold bg-cmeBlue-50 text-cmeBlue-800 hover:bg-cmeBlue-100 border border-cmeBlue-100 transition cursor-pointer">Consultar Processo</button>
         <button type="button" data-tab="admin" class="nav-trigger px-3.5 py-2 rounded-xl text-sm font-semibold bg-cmeGreen-700 text-white hover:bg-cmeGreen-800 shadow-sm transition cursor-pointer flex items-center gap-1.5">
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6m0 0v6m0-6h6m-6 0H6"/>
-          </svg>
-          <span>Painel Gestor</span>
+          <span>+ Painel Gestor</span>
         </button>
       </div>
 
-      <!-- Mobile Hamburger Button -->
-      <button id="btn-mobile-menu" type="button" aria-expanded="false" aria-controls="mobile-nav-drawer"
-        aria-label="Abrir menu de navegação"
-        class="lg:hidden p-2.5 rounded-xl border border-slate-200 text-slate-700 hover:bg-slate-100 transition cursor-pointer shrink-0">
-        <svg id="icon-hamburger" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
-        </svg>
-        <svg id="icon-close" class="w-6 h-6 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
-        </svg>
+      <button id="btn-mobile-menu" type="button" aria-expanded="false" aria-controls="mobile-nav-drawer" aria-label="Abrir menu" class="lg:hidden p-2.5 rounded-xl border border-slate-200 text-slate-700 hover:bg-slate-100 transition cursor-pointer shrink-0">
+        <svg id="icon-hamburger" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
+        <svg id="icon-close" class="w-6 h-6 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
       </button>
     </div>
 
-    <!-- Desktop Navigation Tabs -->
     <nav aria-label="Navegação principal do portal" class="hidden lg:block border-t border-slate-100 bg-slate-50/80">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2 flex flex-wrap items-center gap-1" id="desktop-tabs">
-        <button type="button" data-tab="inicio" class="nav-trigger tab-active px-3 py-2 rounded-xl text-sm font-semibold whitespace-nowrap transition cursor-pointer">
-          Início
-        </button>
-        <button type="button" data-tab="conselho" class="nav-trigger px-3 py-2 rounded-xl text-sm font-semibold text-slate-700 hover:bg-white hover:text-cmeBlue-700 whitespace-nowrap transition cursor-pointer">
-          O Conselho
-        </button>
-        <button type="button" data-tab="legislacao" class="nav-trigger px-3 py-2 rounded-xl text-sm font-semibold text-slate-700 hover:bg-white hover:text-cmeBlue-700 whitespace-nowrap transition cursor-pointer">
-          Legislação e Atos
-        </button>
-        <button type="button" data-tab="servicos" class="nav-trigger px-3 py-2 rounded-xl text-sm font-semibold text-slate-700 hover:bg-white hover:text-cmeBlue-700 whitespace-nowrap transition cursor-pointer">
-          Escolas e Processos
-        </button>
-        <button type="button" data-tab="controle" class="nav-trigger px-3 py-2 rounded-xl text-sm font-semibold text-slate-700 hover:bg-white hover:text-cmeBlue-700 whitespace-nowrap transition cursor-pointer">
-          Controle Social
-        </button>
-        <button type="button" data-tab="noticias" class="nav-trigger px-3 py-2 rounded-xl text-sm font-semibold text-slate-700 hover:bg-white hover:text-cmeBlue-700 whitespace-nowrap transition cursor-pointer">
-          Notícias e Agenda
-        </button>
-        <button type="button" data-tab="ouvidoria" class="nav-trigger px-3 py-2 rounded-xl text-sm font-semibold text-slate-700 hover:bg-white hover:text-cmeBlue-700 whitespace-nowrap transition cursor-pointer">
-          Ouvidoria
-        </button>
-        <button type="button" data-tab="admin" class="nav-trigger px-3 py-2 rounded-xl text-sm font-semibold text-cmeGreen-800 bg-cmeGreen-50 hover:bg-cmeGreen-100 whitespace-nowrap transition cursor-pointer ml-auto">
-          Painel Administrativo
-        </button>
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2 flex items-center gap-1.5 overflow-x-auto" id="desktop-tabs">
+        <button type="button" data-tab="inicio" class="nav-trigger tab-active px-3.5 py-2 rounded-xl text-sm font-semibold whitespace-nowrap transition cursor-pointer">Início</button>
+        <button type="button" data-tab="conselho" class="nav-trigger px-3.5 py-2 rounded-xl text-sm font-semibold text-slate-700 hover:bg-white hover:text-cmeBlue-700 whitespace-nowrap transition cursor-pointer">O Conselho</button>
+        <button type="button" data-tab="legislacao" class="nav-trigger px-3.5 py-2 rounded-xl text-sm font-semibold text-slate-700 hover:bg-white hover:text-cmeBlue-700 whitespace-nowrap transition cursor-pointer">Legislação e Atos</button>
+        <button type="button" data-tab="servicos" class="nav-trigger px-3.5 py-2 rounded-xl text-sm font-semibold text-slate-700 hover:bg-white hover:text-cmeBlue-700 whitespace-nowrap transition cursor-pointer">Escolas e Processos</button>
+        <button type="button" data-tab="controle" class="nav-trigger px-3.5 py-2 rounded-xl text-sm font-semibold text-slate-700 hover:bg-white hover:text-cmeBlue-700 whitespace-nowrap transition cursor-pointer">Controle Social</button>
+        <button type="button" data-tab="noticias" class="nav-trigger px-3.5 py-2 rounded-xl text-sm font-semibold text-slate-700 hover:bg-white hover:text-cmeBlue-700 whitespace-nowrap transition cursor-pointer">Notícias e Agenda</button>
+        <button type="button" data-tab="ouvidoria" class="nav-trigger px-3.5 py-2 rounded-xl text-sm font-semibold text-slate-700 hover:bg-white hover:text-cmeBlue-700 whitespace-nowrap transition cursor-pointer">Ouvidoria</button>
+        <button type="button" data-tab="admin" class="nav-trigger px-3.5 py-2 rounded-xl text-sm font-semibold text-cmeGreen-800 bg-cmeGreen-50 hover:bg-cmeGreen-100 whitespace-nowrap transition cursor-pointer ml-auto">Painel Administrativo</button>
       </div>
     </nav>
 
-    <!-- Mobile Navigation Drawer -->
     <div id="mobile-nav-drawer" class="lg:hidden hidden border-t border-slate-200 bg-white px-4 pt-3 pb-5 space-y-1.5 shadow-lg">
       <button type="button" data-tab="inicio" class="nav-trigger tab-active w-full text-left px-4 py-3 rounded-xl text-sm font-semibold cursor-pointer">Início</button>
       <button type="button" data-tab="conselho" class="nav-trigger w-full text-left px-4 py-3 rounded-xl text-sm font-semibold text-slate-700 hover:bg-slate-100 cursor-pointer">O Conselho</button>
@@ -327,42 +171,28 @@
     </div>
   </header>
 
-  <!-- Toast / Status Notification Banner -->
   <div id="toast-container" class="fixed bottom-5 right-5 z-50 max-w-md w-[calc(100%-2.5rem)] space-y-2 no-print" aria-live="polite"></div>
 
-  <!-- Main Content Container -->
   <main id="main-content" class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
 
-    <!-- ==================== 1. INÍCIO (HOME) ==================== -->
+    <!-- 1. INÍCIO -->
     <section id="section-inicio" class="page-section space-y-8">
-      <!-- Hero Banner -->
       <div class="rounded-3xl bg-gradient-to-br from-cmeGreen-800 via-cmeGreen-700 to-cmeBlue-800 text-white p-6 sm:p-10 shadow-xl relative overflow-hidden">
-        <div class="absolute -right-16 -top-16 w-72 h-72 rounded-full bg-white/5 pointer-events-none"></div>
-        <div class="absolute -left-20 -bottom-24 w-80 h-80 rounded-full bg-cmeBlue-600/20 pointer-events-none"></div>
-
         <div class="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
           <div class="lg:col-span-7 space-y-4">
             <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/15 text-emerald-100 text-xs font-semibold border border-white/20">
               <span>Gestão Democrática &amp; Transparência Educacional • Lei nº 297/2003 e Lei nº 367/2009</span>
             </div>
-            <h2 class="text-2xl sm:text-4xl font-extrabold leading-tight tracking-tight">
-              Conselho Municipal de Educação de Juruá — Amazonas
-            </h2>
+            <h2 class="text-2xl sm:text-4xl font-extrabold leading-tight tracking-tight">Conselho Municipal de Educação de Juruá — Amazonas</h2>
             <p class="text-sky-100 text-sm sm:text-base leading-relaxed max-w-2xl">
               Órgão do Sistema Municipal de Ensino com função <strong>normativa, consultiva, deliberativa e fiscalizadora</strong>,
               criado pela Lei Municipal nº 297, de 16 de abril de 2003, e com composição e mandatos atualizados pela
               Lei Municipal nº 367, de 16 de novembro de 2009.
             </p>
             <div class="pt-2 flex flex-wrap gap-3">
-              <button type="button" data-tab="legislacao" class="nav-trigger px-5 py-3 rounded-xl bg-white text-cmeBlue-900 font-bold text-sm hover:bg-sky-50 shadow-md transition cursor-pointer">
-                Ver Lei nº 297/2003, Lei nº 367/2009 e Regimento
-              </button>
-              <button type="button" data-tab="conselho" class="nav-trigger px-5 py-3 rounded-xl bg-cmeBlue-900/70 hover:bg-cmeBlue-900 text-white font-semibold text-sm border border-white/25 transition cursor-pointer">
-                Composição Legal (7 Membros) e Comissões
-              </button>
-              <button type="button" data-tab="ouvidoria" class="nav-trigger px-5 py-3 rounded-xl bg-cmeGreen-600/80 hover:bg-cmeGreen-600 text-white font-semibold text-sm border border-emerald-300/30 transition cursor-pointer">
-                Falar com a Ouvidoria
-              </button>
+              <button type="button" data-tab="legislacao" class="nav-trigger px-5 py-3 rounded-xl bg-white text-cmeBlue-900 font-bold text-sm hover:bg-sky-50 shadow-md transition cursor-pointer">Ver Lei nº 297/2003, Lei nº 367/2009 e Regimento</button>
+              <button type="button" data-tab="conselho" class="nav-trigger px-5 py-3 rounded-xl bg-cmeBlue-900/70 hover:bg-cmeBlue-900 text-white font-semibold text-sm border border-white/25 transition cursor-pointer">Composição Legal (7 Membros) e Comissões</button>
+              <button type="button" data-tab="ouvidoria" class="nav-trigger px-5 py-3 rounded-xl bg-cmeGreen-600/80 hover:bg-cmeGreen-600 text-white font-semibold text-sm border border-emerald-300/30 transition cursor-pointer">Falar com a Ouvidoria</button>
             </div>
           </div>
 
@@ -373,40 +203,18 @@
                 <span class="text-xs px-2 py-0.5 rounded bg-emerald-400/20 text-emerald-100 font-semibold">Base Legal Oficial</span>
               </div>
               <ul class="space-y-2.5 text-sm">
-                <li>
-                  <button type="button" data-tab="legislacao" class="nav-trigger w-full flex items-center justify-between p-2.5 rounded-xl bg-white/10 hover:bg-white/20 transition text-left cursor-pointer">
-                    <span class="font-medium">Lei nº 297/2003 • Lei nº 367/2009 • Regimento Interno</span>
-                    <span class="text-emerald-200 font-bold">→</span>
-                  </button>
-                </li>
-                <li>
-                  <button type="button" data-tab="conselho" class="nav-trigger w-full flex items-center justify-between p-2.5 rounded-xl bg-white/10 hover:bg-white/20 transition text-left cursor-pointer">
-                    <span class="font-medium">Composição Legal (7 Membros) e Comissões Permanentes</span>
-                    <span class="text-emerald-200 font-bold">→</span>
-                  </button>
-                </li>
-                <li>
-                  <button type="button" data-tab="servicos" class="nav-trigger w-full flex items-center justify-between p-2.5 rounded-xl bg-white/10 hover:bg-white/20 transition text-left cursor-pointer">
-                    <span class="font-medium">Autorização, PPP e Regimento Escolar</span>
-                    <span class="text-emerald-200 font-bold">→</span>
-                  </button>
-                </li>
-                <li>
-                  <button type="button" data-tab="admin" class="nav-trigger w-full flex items-center justify-between p-2.5 rounded-xl bg-white/10 hover:bg-white/20 transition text-left cursor-pointer">
-                    <span class="font-medium">Publicar Atos e Gerir Protocolos</span>
-                    <span class="text-emerald-200 font-bold">→</span>
-                  </button>
-                </li>
+                <li><button type="button" data-tab="legislacao" class="nav-trigger w-full flex items-center justify-between p-2.5 rounded-xl bg-white/10 hover:bg-white/20 transition text-left cursor-pointer"><span class="font-medium">Lei nº 297/2003 • Lei nº 367/2009 • Regimento Interno</span><span class="text-emerald-200 font-bold">→</span></button></li>
+                <li><button type="button" data-tab="conselho" class="nav-trigger w-full flex items-center justify-between p-2.5 rounded-xl bg-white/10 hover:bg-white/20 transition text-left cursor-pointer"><span class="font-medium">Composição Legal (7 Membros) e Comissões Permanentes</span><span class="text-emerald-200 font-bold">→</span></button></li>
+                <li><button type="button" data-tab="servicos" class="nav-trigger w-full flex items-center justify-between p-2.5 rounded-xl bg-white/10 hover:bg-white/20 transition text-left cursor-pointer"><span class="font-medium">Autorização, PPP e Regimento Escolar</span><span class="text-emerald-200 font-bold">→</span></button></li>
+                <li><button type="button" data-tab="admin" class="nav-trigger w-full flex items-center justify-between p-2.5 rounded-xl bg-white/10 hover:bg-white/20 transition text-left cursor-pointer"><span class="font-medium">Publicar Atos e Gerir Protocolos</span><span class="text-emerald-200 font-bold">→</span></button></li>
               </ul>
             </div>
           </div>
         </div>
       </div>
 
-      <!-- Summary Indicators -->
       <div id="home-kpis" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5"></div>
 
-      <!-- Main Grid: Mural Institucional + Agenda & Institutional Articulation -->
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
         <div class="lg:col-span-7 bg-white hc-card rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm space-y-4">
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-100 pb-3">
@@ -414,11 +222,8 @@
               <span class="text-xs font-bold uppercase tracking-wider text-cmeGreen-700">Mural Institucional • Comunicação Oficial</span>
               <h3 class="text-lg font-bold text-slate-900">Mural de Notícias, Avisos e Publicações</h3>
             </div>
-            <button type="button" data-tab="noticias" class="nav-trigger text-sm font-semibold text-cmeBlue-700 hover:underline cursor-pointer self-start sm:self-auto">
-              Ver todas →
-            </button>
+            <button type="button" data-tab="noticias" class="nav-trigger text-sm font-semibold text-cmeBlue-700 hover:underline cursor-pointer self-start sm:self-auto">Ver todas →</button>
           </div>
-          <!-- Mural Category Filter Pills -->
           <div class="flex flex-wrap gap-1.5" id="home-mural-filters" role="group" aria-label="Filtrar publicações do mural">
             <button type="button" data-tag="Todos" class="mural-filter-btn px-3 py-1 rounded-full text-xs font-bold bg-cmeGreen-700 text-white cursor-pointer transition">Todos</button>
             <button type="button" data-tag="Comunicado Oficial" class="mural-filter-btn px-3 py-1 rounded-full text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 cursor-pointer transition">Comunicados</button>
@@ -446,108 +251,53 @@
               <span class="w-2.5 h-2.5 rounded-full bg-cmeGreen-700"></span>
               <h3 class="text-base font-bold text-slate-900">Articulação Institucional e Controle Social</h3>
             </div>
-            <p class="text-xs sm:text-sm text-slate-700 hc-muted leading-relaxed">
-              Conforme a Lei nº 297/2003, a Lei nº 367/2009 e o Regimento Interno, o CME de Juruá-AM articula-se com os órgãos e representações do município:
-            </p>
+            <p class="text-xs sm:text-sm text-slate-700 hc-muted leading-relaxed">Conforme a Lei nº 297/2003, a Lei nº 367/2009 e o Regimento Interno, o CME de Juruá-AM articula-se com os órgãos e representações do município:</p>
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs">
-              <div class="p-3 rounded-xl bg-white border border-slate-200/80">
-                <p class="font-bold text-cmeBlue-800">SEMED Juruá-AM</p>
-                <p class="text-slate-600 mt-0.5">Secretaria Municipal de Educação, Cultura, Desporto e Lazer (Art. 6º, I — Lei 367/2009).</p>
-              </div>
-              <div class="p-3 rounded-xl bg-white border border-slate-200/80">
-                <p class="font-bold text-cmeGreen-800">CACS / FUNDEB</p>
-                <p class="text-slate-600 mt-0.5">Conselho de Acompanhamento e Controle Social do FUNDEB (Art. 6º, III — Lei 367/2009).</p>
-              </div>
-              <div class="p-3 rounded-xl bg-white border border-slate-200/80">
-                <p class="font-bold text-cmeBlue-800">APMC e Sindicato dos Professores</p>
-                <p class="text-slate-600 mt-0.5">APMC das Escolas Municipais (II) e Sindicato dos Professores (VI — Lei 367/2009).</p>
-              </div>
-              <div class="p-3 rounded-xl bg-white border border-slate-200/80">
-                <p class="font-bold text-cmeGreen-800">SEDUC-AM, Conselho Tutelar e SEMAS</p>
-                <p class="text-slate-600 mt-0.5">Secretaria Estadual de Educação (IV), Conselho Tutelar (V) e Ação Social (VII).</p>
-              </div>
+              <div class="p-3 rounded-xl bg-white border border-slate-200/80"><p class="font-bold text-cmeBlue-800">SEMED Juruá-AM</p><p class="text-slate-600 mt-0.5">Secretaria Municipal de Educação, Cultura, Desporto e Lazer (Art. 6º, I).</p></div>
+              <div class="p-3 rounded-xl bg-white border border-slate-200/80"><p class="font-bold text-cmeGreen-800">CACS / FUNDEB</p><p class="text-slate-600 mt-0.5">Conselho de Acompanhamento e Controle Social do FUNDEB (Art. 6º, III).</p></div>
+              <div class="p-3 rounded-xl bg-white border border-slate-200/80"><p class="font-bold text-cmeBlue-800">APMC e Sindicato</p><p class="text-slate-600 mt-0.5">APMC das Escolas Municipais (II) e Sindicato dos Professores (VI).</p></div>
+              <div class="p-3 rounded-xl bg-white border border-slate-200/80"><p class="font-bold text-cmeGreen-800">SEDUC-AM e Tutelar</p><p class="text-slate-600 mt-0.5">Secretaria Estadual (IV), Conselho Tutelar (V) e Ação Social (VII).</p></div>
             </div>
-            <button type="button" data-tab="controle" class="nav-trigger w-full py-2.5 rounded-xl bg-cmeBlue-700 hover:bg-cmeBlue-800 text-white text-xs sm:text-sm font-semibold transition cursor-pointer">
-              Acessar Painel de Controle Social e Monitoramento
-            </button>
+            <button type="button" data-tab="controle" class="nav-trigger w-full py-2.5 rounded-xl bg-cmeBlue-700 hover:bg-cmeBlue-800 text-white text-xs sm:text-sm font-semibold transition cursor-pointer">Acessar Painel de Controle Social e Monitoramento</button>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- ==================== 2. O CONSELHO ==================== -->
+    <!-- 2. O CONSELHO -->
     <section id="section-conselho" class="page-section hidden space-y-8">
       <div class="bg-white hc-card rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-sm space-y-6">
         <div class="border-b border-slate-100 pb-4">
           <span class="text-xs font-bold uppercase tracking-wider text-cmeGreen-700">Institucional</span>
           <h2 class="text-2xl font-extrabold text-slate-900 mt-1">Sobre o Conselho Municipal de Educação de Juruá-AM</h2>
-          <p class="text-sm text-slate-600 hc-muted mt-1">
-            Órgão integrante do Sistema Municipal de Ensino, criado pela Lei Municipal nº 297, de 16 de abril de 2003, com composição e mandatos alterados pela Lei Municipal nº 367, de 16 de novembro de 2009, e disciplinado pelo Regimento Interno aprovado em 19 de abril de 2011.
-          </p>
+          <p class="text-sm text-slate-600 hc-muted mt-1">Órgão integrante do Sistema Municipal de Ensino, criado pela Lei Municipal nº 297/2003, alterado pela Lei nº 367/2009, e disciplinado pelo Regimento Interno de 19 de abril de 2011.</p>
         </div>
-
         <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
           <div class="p-5 rounded-2xl bg-cmeGreen-50/70 border border-cmeGreen-100 space-y-2">
             <h3 class="font-bold text-cmeGreen-900 text-base">Natureza e Princípios</h3>
-            <p class="text-sm text-slate-700 leading-relaxed">
-              Órgão que compõe o Sistema Municipal de Ensino, trazendo na sua natureza o princípio da participação e da representatividade da comunidade na gestão da educação, conforme o art. 206 da Constituição Federal (Lei nº 297/2003, art. 1º), dotado de autonomia administrativa e vinculado à SEMED (Regimento Interno, art. 1º).
-            </p>
+            <p class="text-sm text-slate-700 leading-relaxed">Princípio da participação e representatividade da comunidade na gestão da educação (CF, art. 206; Lei nº 297/2003, art. 1º), com autonomia administrativa e vinculação à SEMED.</p>
           </div>
           <div class="p-5 rounded-2xl bg-cmeBlue-50/70 border border-cmeBlue-100 space-y-2">
             <h3 class="font-bold text-cmeBlue-900 text-base">Funções e Competências</h3>
-            <p class="text-sm text-slate-700 leading-relaxed">
-              Exerce funções <strong>normativa, consultiva, deliberativa e fiscalizadora</strong> (Lei nº 297/2003, art. 2º): normas para criação, autorização e credenciamento de escolas e regimentos escolares; análise e aprovação de PPP e alterações curriculares; pareceres sobre o PME, programas e titularização/aperfeiçoamento docente (Lei nº 297/2003, arts. 3º–4º; Regimento Interno, art. 4º).
-            </p>
+            <p class="text-sm text-slate-700 leading-relaxed">Funções <strong>normativa, consultiva, deliberativa e fiscalizadora</strong> (Lei nº 297/2003, art. 2º): autorização, credenciamento, regimentos, PPP, PME e acompanhamento de recursos.</p>
           </div>
           <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200 space-y-2">
             <h3 class="font-bold text-slate-900 text-base">Regras de Funcionamento e Mandato</h3>
             <ul class="text-sm text-slate-700 space-y-1.5 list-disc list-inside">
-              <li><strong>7 membros titulares</strong> e igual número de suplentes indicados pelas bases e nomeados pelo Prefeito (Lei nº 367/2009, art. 6º; Regimento, art. 2º).</li>
-              <li><strong>Mandato de 3 anos</strong>, permitida recondução por mais 3 anos com anuência das bases (Lei nº 367/2009, art. 8º; Regimento, art. 29).</li>
-              <li><strong>Reuniões ordinárias mensais</strong>; quórum de abertura de metade + 1 e quórum de deliberação/aprovação de <strong>2/3 dos membros</strong> (Lei nº 297/2003, art. 13; Regimento, arts. 16–18).</li>
-              <li><strong>Residência obrigatória</strong> no Município de Juruá (Regimento Interno, art. 39).</li>
+              <li><strong>7 membros titulares</strong> e suplentes (Lei nº 367/2009, art. 6º).</li>
+              <li><strong>Mandato de 3 anos</strong>, recondução por mais 3 anos (art. 8º).</li>
+              <li><strong>Reuniões ordinárias mensais</strong>; quórum de 2/3 para deliberação.</li>
+              <li><strong>Residência obrigatória</strong> em Juruá (Regimento, art. 39).</li>
             </ul>
-          </div>
-        </div>
-
-        <!-- Thematic Commissions per Regimento Interno Art. 9º -->
-        <div class="space-y-4 pt-2">
-          <h3 class="text-lg font-bold text-slate-900">Comissões Temáticas Permanentes (Regimento Interno — Art. 9º)</h3>
-          <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-            <div class="p-4 rounded-xl border border-slate-200 bg-white hc-card space-y-1.5">
-              <span class="inline-block px-2 py-0.5 rounded text-xs font-bold bg-cmeGreen-100 text-cmeGreen-800">Art. 9º, I</span>
-              <h4 class="font-bold text-slate-900 text-sm">Comissão de Educação Infantil e Ensino Fundamental</h4>
-              <p class="text-xs text-slate-600 hc-muted leading-relaxed">
-                Apreciação e deliberação de matérias e processos referentes à Educação Infantil e ao Ensino Fundamental, emitindo pareceres para subsidiar o Plenário (arts. 8º e 9º, I).
-              </p>
-            </div>
-            <div class="p-4 rounded-xl border border-slate-200 bg-white hc-card space-y-1.5">
-              <span class="inline-block px-2 py-0.5 rounded text-xs font-bold bg-cmeBlue-100 text-cmeBlue-800">Art. 9º, II</span>
-              <h4 class="font-bold text-slate-900 text-sm">Comissão de Educação de Jovens e Adultos e Educação Indígena</h4>
-              <p class="text-xs text-slate-600 hc-muted leading-relaxed">
-                Análise de normas, propostas pedagógicas e processos relativos à EJA e à Educação Indígena no âmbito do Sistema Municipal de Ensino (arts. 8º e 9º, II).
-              </p>
-            </div>
-            <div class="p-4 rounded-xl border border-slate-200 bg-white hc-card space-y-1.5">
-              <span class="inline-block px-2 py-0.5 rounded text-xs font-bold bg-emerald-100 text-emerald-900">Art. 9º, III</span>
-              <h4 class="font-bold text-slate-900 text-sm">Comissão de Legislação e Normas</h4>
-              <p class="text-xs text-slate-600 hc-muted leading-relaxed">
-                Exame de regimentos escolares, normas complementares, autorização/credenciamento de estabelecimentos e matérias normativas (arts. 8º e 9º, III).
-              </p>
-            </div>
           </div>
         </div>
       </div>
 
-      <!-- Statutory Composition -->
       <div class="bg-white hc-card rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-sm space-y-5">
         <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-slate-100 pb-4">
           <div>
             <span class="text-xs font-bold uppercase tracking-wider text-cmeBlue-700">Lei nº 367/2009 (Art. 6º) • Regimento Interno (Art. 2º)</span>
-            <h3 class="text-xl font-bold text-slate-900">Composição Legal do Plenário (7 Membros) e Estrutura Organizacional</h3>
-            <p class="text-xs text-slate-600 hc-muted mt-0.5">
-              Estrutura organizacional (Regimento, art. 3º): Plenário (deliberação superior), Presidência (direção superior — mandato de 3 anos, art. 32), Comissões (deliberação setorial — presidência com mandato de 2 anos, art. 35) e Secretaria Executiva (apoio administrativo).
-            </p>
+            <h3 class="text-xl font-bold text-slate-900">Composição Legal do Plenário (7 Membros)</h3>
           </div>
           <div class="flex flex-wrap gap-2" id="council-filter-bar">
             <button type="button" data-segment="Todos" class="council-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-cmeBlue-700 text-white cursor-pointer">Todos</button>
@@ -561,27 +311,20 @@
       </div>
     </section>
 
-    <!-- ==================== 3. LEGISLAÇÃO E ATOS NORMATIVOS ==================== -->
+    <!-- 3. LEGISLAÇÃO E ATOS -->
     <section id="section-legislacao" class="page-section hidden space-y-6">
       <div class="bg-white hc-card rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-sm space-y-6">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-100 pb-4">
           <div>
             <span class="text-xs font-bold uppercase tracking-wider text-cmeGreen-700">Acervo Normativo</span>
             <h2 class="text-2xl font-extrabold text-slate-900 mt-1">Legislação, Resoluções, Pareceres e Atas</h2>
-            <p class="text-sm text-slate-600 hc-muted">
-              Pesquise atos oficiais do CME de Juruá-AM, visualize a íntegra/ementa e gere cópia para impressão ou arquivo.
-            </p>
           </div>
-          <span id="acts-count-badge" class="px-3.5 py-1.5 rounded-xl bg-cmeBlue-50 text-cmeBlue-800 text-xs font-bold border border-cmeBlue-100 self-start">
-            0 atos listados
-          </span>
+          <span id="acts-count-badge" class="px-3.5 py-1.5 rounded-xl bg-cmeBlue-50 text-cmeBlue-800 text-xs font-bold border border-cmeBlue-100 self-start">0 atos listados</span>
         </div>
-
         <div class="grid grid-cols-1 md:grid-cols-12 gap-3.5 bg-slate-50 p-4 rounded-2xl border border-slate-200/80">
           <div class="md:col-span-6">
             <label for="acts-search" class="block text-xs font-bold text-slate-700 mb-1">Buscar por palavra-chave, número ou ementa</label>
-            <input id="acts-search" type="search" placeholder="Ex.: Lei 297/2003, Lei 367/2009, Regimento Interno, 7 membros..."
-              class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-sm text-slate-900 focus:border-cmeBlue-600" />
+            <input id="acts-search" type="search" placeholder="Ex.: Lei 297/2003, Regimento Interno..." class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-sm text-slate-900" />
           </div>
           <div class="md:col-span-3">
             <label for="acts-type-filter" class="block text-xs font-bold text-slate-700 mb-1">Tipo de Ato</label>
@@ -607,112 +350,64 @@
             </select>
           </div>
         </div>
-
         <div id="acts-list" class="space-y-3.5"></div>
       </div>
     </section>
 
-    <!-- ==================== 4. SERVIÇOS ÀS ESCOLAS E PROCESSOS ==================== -->
+    <!-- 4. ESCOLAS E PROCESSOS -->
     <section id="section-servicos" class="page-section hidden space-y-8">
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
         <div class="lg:col-span-7 bg-white hc-card rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-sm space-y-6">
           <div class="border-b border-slate-100 pb-4">
             <span class="text-xs font-bold uppercase tracking-wider text-cmeBlue-700">Tramitação Documental • Regimento Art. 23</span>
             <h2 class="text-2xl font-extrabold text-slate-900 mt-1">Consulta de Processos e Protocolos Escolares</h2>
-            <p class="text-sm text-slate-600 hc-muted">
-              Acompanhe o andamento de pedidos de autorização, aprovação de PPP, regimento escolar e regularização de unidades em Juruá-AM.
-            </p>
           </div>
-
           <form id="process-search-form" class="flex flex-col sm:flex-row gap-2.5">
-            <input id="process-query" type="search" placeholder="Protocolo ou escola (ex.: CME-2026/0001 ou Escola Municipal São José)"
-              class="flex-1 px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-sm text-slate-900" />
-            <button type="submit" class="px-4 py-2.5 rounded-xl bg-cmeBlue-700 hover:bg-cmeBlue-800 text-white text-sm font-bold cursor-pointer">
-              Consultar
-            </button>
-            <button type="button" id="btn-show-all-processes" class="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-sm font-semibold cursor-pointer">
-              Todos
-            </button>
+            <input id="process-query" type="search" placeholder="Protocolo ou escola (ex.: CME-2026/0001)" class="flex-1 px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-sm text-slate-900" />
+            <button type="submit" class="px-4 py-2.5 rounded-xl bg-cmeBlue-700 hover:bg-cmeBlue-800 text-white text-sm font-bold cursor-pointer">Consultar</button>
+            <button type="button" id="btn-show-all-processes" class="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-sm font-semibold cursor-pointer">Todos</button>
           </form>
-
           <div id="process-results" class="space-y-3.5"></div>
-
-          <div class="space-y-2.5 text-sm pt-2 border-t border-slate-100">
-            <h3 class="font-bold text-slate-900 text-base">Orientações para Escolas de Juruá-AM</h3>
-            <div class="p-4 rounded-xl border border-slate-200 bg-slate-50/70">
-              <h4 class="font-bold text-cmeBlue-800">1. Aprovação ou Revisão de Projeto Político-Pedagógico (PPP)</h4>
-              <p class="text-slate-600 mt-1">
-                Compete ao CME analisar e aprovar os Projetos Políticos Pedagógicos e alterações curriculares dos estabelecimentos do Sistema Municipal (Regimento Interno, art. 4º, VI).
-              </p>
-            </div>
-            <div class="p-4 rounded-xl border border-slate-200 bg-slate-50/70">
-              <h4 class="font-bold text-cmeGreen-800">2. Regimento Escolar e Grade Diversificada</h4>
-              <p class="text-slate-600 mt-1">
-                O CME estabelece normas para elaboração de regimentos escolares (Lei nº 297/2003, art. 3º, I), orienta sua elaboração/alteração e fixa a grade diversificada do currículo (Regimento Interno, art. 4º, III–IV).
-              </p>
-            </div>
-            <div class="p-4 rounded-xl border border-slate-200 bg-slate-50/70">
-              <h4 class="font-bold text-cmeBlue-800">3. Autorização, Credenciamento e Tramitação (Regimento Art. 23)</h4>
-              <p class="text-slate-600 mt-1">
-                Após encaminhamento da Presidência às Comissões, o relator tem até <strong>20 dias úteis</strong> para parecer (assinado por todos os membros) e o Plenário tem até <strong>30 dias úteis</strong> para deliberação por maioria de votos (Regimento Interno, arts. 23–24).
-              </p>
-            </div>
-          </div>
         </div>
 
         <div class="lg:col-span-5 bg-white hc-card rounded-2xl border border-slate-200 p-6 shadow-sm space-y-4">
           <span class="text-xs font-bold uppercase tracking-wider text-cmeBlue-700">Preparação de Protocolo</span>
           <h3 class="text-xl font-bold text-slate-900">Checklist de Instrução Processual</h3>
-          <p class="text-xs text-slate-600 hc-muted">
-            Marque os itens reunidos pela unidade escolar antes de protocolar junto à Secretaria Executiva do CME:
-          </p>
           <div id="checklist-items" class="space-y-2.5 text-sm"></div>
           <div class="pt-2 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2">
             <span id="checklist-progress" class="text-xs font-bold text-cmeGreen-800">0 de 5 itens conferidos</span>
-            <button type="button" id="btn-copy-template" class="px-3.5 py-2 rounded-xl bg-cmeGreen-700 hover:bg-cmeGreen-800 text-white text-xs font-bold transition cursor-pointer">
-              Copiar Modelo de Requerimento
-            </button>
+            <button type="button" id="btn-copy-template" class="px-3.5 py-2 rounded-xl bg-cmeGreen-700 hover:bg-cmeGreen-800 text-white text-xs font-bold transition cursor-pointer">Copiar Modelo de Requerimento</button>
           </div>
         </div>
       </div>
 
-      <!-- Schools Registry -->
       <div class="bg-white hc-card rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-sm space-y-5">
         <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-slate-100 pb-4">
           <div>
             <span class="text-xs font-bold uppercase tracking-wider text-cmeGreen-700">Rede Municipal de Juruá-AM</span>
             <h3 class="text-xl font-extrabold text-slate-900 mt-1">Escolas, PPPs e Regimentos Escolares</h3>
-            <p class="text-sm text-slate-600 hc-muted">
-              Consulta de unidades escolares da rede municipal, ato de aprovação (Parecer/Resolução) e acesso direto aos documentos PDF/links.
-            </p>
           </div>
           <div class="flex flex-wrap items-center gap-2.5">
-            <select id="schools-approval-filter" aria-label="Filtrar escolas por situação de aprovação"
-              class="px-3.5 py-2 rounded-xl border border-slate-300 bg-white text-xs sm:text-sm font-semibold text-slate-800">
+            <select id="schools-approval-filter" class="px-3.5 py-2 rounded-xl border border-slate-300 bg-white text-xs sm:text-sm font-semibold text-slate-800">
               <option value="Todos">Todas as situações</option>
               <option value="Aprovado">Aprovado pelo CME</option>
               <option value="Em Análise">Em Análise</option>
               <option value="Cadastrada">Cadastrada</option>
             </select>
-            <span id="schools-count-badge" class="px-3 py-1.5 rounded-xl bg-cmeGreen-50 text-cmeGreen-800 text-xs font-bold border border-cmeGreen-200">
-              0 escolas
-            </span>
+            <span id="schools-count-badge" class="px-3 py-1.5 rounded-xl bg-cmeGreen-50 text-cmeGreen-800 text-xs font-bold border border-cmeGreen-200">0 escolas</span>
           </div>
         </div>
         <div id="schools-directory-list" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
       </div>
     </section>
 
-    <!-- ==================== 5. CONTROLE SOCIAL E MONITORAMENTO ==================== -->
+    <!-- 5. CONTROLE SOCIAL -->
     <section id="section-controle" class="page-section hidden space-y-6">
       <div class="bg-white hc-card rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-sm space-y-6">
         <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-slate-100 pb-4">
           <div>
-            <span class="text-xs font-bold uppercase tracking-wider text-cmeGreen-700">Transparência e Acompanhamento • Lei 297/2003 Art. 3º, X &amp; Art. 16</span>
-            <h2 class="text-2xl font-extrabold text-slate-900 mt-1">Controle Social e Monitoramento Educacional — Juruá-AM</h2>
-            <p class="text-sm text-slate-600 hc-muted">
-              Acompanhamento da aplicação dos recursos destinados à educação (Lei nº 297/2003, art. 3º, X) e integração com SEMED, CACS/FUNDEB, APMC, Conselho Tutelar e demais conselhos municipais (art. 16).
-            </p>
+            <span class="text-xs font-bold uppercase tracking-wider text-cmeGreen-700">Transparência e Acompanhamento</span>
+            <h2 class="text-2xl font-extrabold text-slate-900 mt-1">Controle Social e Monitoramento Educacional</h2>
           </div>
           <select id="monitoring-axis-filter" class="px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-sm font-semibold text-slate-800 self-start">
             <option value="Todos">Todos os eixos</option>
@@ -722,9 +417,7 @@
             <option value="Metas do PME">Metas do PME</option>
           </select>
         </div>
-
         <div id="monitoring-cards" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4"></div>
-
         <div class="overflow-x-auto rounded-2xl border border-slate-200">
           <table class="min-w-full divide-y divide-slate-200 text-sm">
             <thead class="bg-slate-50 text-left text-xs font-bold uppercase text-slate-600">
@@ -742,7 +435,7 @@
       </div>
     </section>
 
-    <!-- ==================== 6. NOTÍCIAS E AGENDA ==================== -->
+    <!-- 6. NOTÍCIAS E AGENDA -->
     <section id="section-noticias" class="page-section hidden space-y-6">
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
         <div class="lg:col-span-8 bg-white hc-card rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-sm space-y-5">
@@ -752,7 +445,6 @@
           </div>
           <div id="news-full-list" class="space-y-4"></div>
         </div>
-
         <div class="lg:col-span-4 bg-white hc-card rounded-2xl border border-slate-200 p-6 shadow-sm space-y-5 h-fit">
           <div class="border-b border-slate-100 pb-4">
             <span class="text-xs font-bold uppercase tracking-wider text-cmeBlue-700">Cronograma</span>
@@ -763,18 +455,14 @@
       </div>
     </section>
 
-    <!-- ==================== 7. OUVIDORIA E CONTATO ==================== -->
+    <!-- 7. OUVIDORIA -->
     <section id="section-ouvidoria" class="page-section hidden space-y-6">
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
         <div class="lg:col-span-7 bg-white hc-card rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-sm space-y-5">
           <div class="border-b border-slate-100 pb-4">
-            <span class="text-xs font-bold uppercase tracking-wider text-cmeGreen-700">Canal Cidadão • Lei 297/2003 Art. 17</span>
+            <span class="text-xs font-bold uppercase tracking-wider text-cmeGreen-700">Canal Cidadão</span>
             <h2 class="text-2xl font-extrabold text-slate-900 mt-1">Ouvidoria e Fale com o CME Juruá-AM</h2>
-            <p class="text-sm text-slate-600 hc-muted">
-              Espaço de escuta e consulta à comunidade escolar e sociedade civil (Lei nº 297/2003, art. 17). Ao registrar sua manifestação, você recebe um número de protocolo imediato.
-            </p>
           </div>
-
           <form id="ombudsman-form" class="space-y-4">
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
@@ -784,3 +472,793 @@
                   <option value="Sugestão">Sugestão</option>
                   <option value="Solicitação de Informação">Solicitação de Informação</option>
                   <option value="Denúncia/Irregularidade">Denúncia / Irregularidade</option>
+                </select>
+              </div>
+              <div>
+                <label for="omb-name" class="block text-xs font-bold text-slate-700 mb-1">Nome completo</label>
+                <input id="omb-name" type="text" placeholder="Seu nome ou 'Anônimo'" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-sm text-slate-900" />
+              </div>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label for="omb-school" class="block text-xs font-bold text-slate-700 mb-1">Escola / Comunidade</label>
+                <input id="omb-school" type="text" placeholder="Ex.: Escola Municipal São José" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-sm text-slate-900" />
+              </div>
+              <div>
+                <label for="omb-contact" class="block text-xs font-bold text-slate-700 mb-1">Contato / E-mail ou Telefone</label>
+                <input id="omb-contact" type="text" placeholder="Para retorno" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-sm text-slate-900" />
+              </div>
+            </div>
+            <div>
+              <label for="omb-message" class="block text-xs font-bold text-slate-700 mb-1">Mensagem / Descrição *</label>
+              <textarea id="omb-message" rows="4" required placeholder="Descreva sua manifestação..." class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-sm text-slate-900"></textarea>
+            </div>
+            <button type="submit" class="px-6 py-3 rounded-xl bg-cmeGreen-700 hover:bg-cmeGreen-800 text-white font-bold text-sm shadow-sm transition cursor-pointer">Registrar Manifestação e Gerar Protocolo</button>
+          </form>
+          <div id="ombudsman-receipt" class="hidden p-4 rounded-2xl bg-cmeGreen-50 border border-cmeGreen-300 space-y-2">
+            <p class="text-xs font-bold uppercase text-cmeGreen-800">Protocolo Gerado com Sucesso</p>
+            <p class="text-lg font-extrabold text-slate-900" id="omb-receipt-code"></p>
+            <p class="text-xs text-slate-700" id="omb-receipt-summary"></p>
+          </div>
+        </div>
+        <div class="lg:col-span-5 space-y-6">
+          <div class="bg-white hc-card rounded-2xl border border-slate-200 p-6 shadow-sm space-y-4">
+            <h3 class="text-lg font-bold text-slate-900">Atendimento Institucional — Juruá-AM</h3>
+            <ul class="space-y-3 text-sm text-slate-700">
+              <li><strong class="text-cmeBlue-700">Sede:</strong> Rua Francisco de Paula, 98, Centro, Juruá/AM — CEP 69.520-000</li>
+              <li><strong class="text-cmeBlue-700">Horário:</strong> Segunda a sexta, das 08h00 às 14h00</li>
+              <li><strong class="text-cmeBlue-700">E-mail:</strong> cme.jurua.am@educacao.gov.br</li>
+            </ul>
+          </div>
+          <div class="bg-white hc-card rounded-2xl border border-slate-200 p-6 shadow-sm space-y-4">
+            <h3 class="text-lg font-bold text-slate-900">Consultar Protocolo da Ouvidoria</h3>
+            <div class="flex gap-2">
+              <input id="omb-lookup-input" type="text" placeholder="Ex.: OUV-CME-2026-1042" class="flex-1 px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-sm text-slate-900" />
+              <button type="button" id="btn-omb-lookup" class="px-4 py-2.5 rounded-xl bg-cmeBlue-700 hover:bg-cmeBlue-800 text-white text-sm font-bold cursor-pointer">Buscar</button>
+            </div>
+            <div id="omb-lookup-result" class="text-xs text-slate-600 space-y-2"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. PAINEL ADMINISTRATIVO -->
+    <section id="section-admin" class="page-section hidden space-y-6">
+      <div class="bg-white hc-card rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-sm space-y-6">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-b border-slate-100 pb-4">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-cmeGreen-700">Gestão da Secretaria Executiva</span>
+            <h2 class="text-2xl font-extrabold text-slate-900 mt-1">Painel Administrativo do CME Juruá-AM</h2>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <span id="admin-auth-status" class="text-xs font-semibold text-slate-600 mr-1"></span>
+            <button type="button" id="btn-export-json" class="px-3.5 py-2 rounded-xl bg-cmeBlue-50 text-cmeBlue-800 hover:bg-cmeBlue-100 border border-cmeBlue-200 text-xs font-bold cursor-pointer">Exportar JSON</button>
+            <button type="button" id="btn-export-csv" class="px-3.5 py-2 rounded-xl bg-cmeBlue-50 text-cmeBlue-800 hover:bg-cmeBlue-100 border border-cmeBlue-200 text-xs font-bold cursor-pointer">Exportar Atos (CSV)</button>
+            <button type="button" id="btn-seed-defaults" class="px-3.5 py-2 rounded-xl bg-amber-50 text-amber-900 hover:bg-amber-100 border border-amber-300 text-xs font-bold cursor-pointer">Carregar Dados Padrão</button>
+            <label class="px-3.5 py-2 rounded-xl bg-slate-100 text-slate-800 hover:bg-slate-200 border border-slate-300 text-xs font-bold cursor-pointer">
+              <span>Importar JSON</span>
+              <input id="input-import-json" type="file" accept=".json,application/json" class="hidden" />
+            </label>
+            <button type="button" id="btn-admin-logout" class="hidden px-3.5 py-2 rounded-xl bg-red-50 text-red-800 hover:bg-red-100 border border-red-200 text-xs font-bold cursor-pointer">Sair</button>
+          </div>
+        </div>
+
+        <div id="admin-login-box" class="p-5 sm:p-6 rounded-2xl border border-cmeBlue-200 bg-cmeBlue-50/60 space-y-4 max-w-md">
+          <div>
+            <p class="text-xs font-bold uppercase tracking-wider text-cmeBlue-700">Acesso Restrito</p>
+            <h3 class="text-lg font-bold text-slate-900">Entrar no Painel Gestor</h3>
+          </div>
+          <form id="admin-login-form" class="space-y-3">
+            <div>
+              <label for="admin-login-email" class="block text-xs font-semibold text-slate-700 mb-1">E-mail</label>
+              <input id="admin-login-email" type="email" required autocomplete="username" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-sm" />
+            </div>
+            <div>
+              <label for="admin-login-password" class="block text-xs font-semibold text-slate-700 mb-1">Senha</label>
+              <input id="admin-login-password" type="password" required autocomplete="current-password" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-sm" />
+            </div>
+            <button type="submit" class="w-full py-2.5 rounded-xl bg-cmeBlue-700 hover:bg-cmeBlue-800 text-white text-sm font-bold cursor-pointer">Entrar</button>
+            <p id="admin-login-error" class="text-xs text-red-700 hidden"></p>
+          </form>
+        </div>
+
+        <div id="admin-protected-content" class="hidden space-y-6">
+          <div class="p-4 sm:p-5 rounded-2xl bg-white hc-card border border-slate-200 space-y-3">
+            <h3 class="text-base font-bold text-slate-900">Indicador: Reuniões Plenárias no Ano</h3>
+            <form id="admin-kpi-form" class="flex flex-wrap items-end gap-3">
+              <div>
+                <label for="adm-kpi-meetings" class="block text-xs font-semibold text-slate-700 mb-1">Reuniões realizadas no ano</label>
+                <input id="adm-kpi-meetings" type="number" min="0" step="1" required class="w-32 px-3 py-2 rounded-xl border border-slate-300 bg-white text-sm" />
+              </div>
+              <button type="submit" class="px-4 py-2 rounded-xl bg-cmeBlue-700 hover:bg-cmeBlue-800 text-white text-xs font-bold cursor-pointer">Salvar Indicador</button>
+            </form>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            <form id="admin-act-form" class="p-5 rounded-2xl border border-slate-200 bg-slate-50/60 space-y-3.5">
+              <h3 class="font-bold text-slate-900 text-base">(a) Publicar Resolução / Parecer / Ata / Lei</h3>
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                <select id="adm-act-type" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-sm">
+                  <option value="Resolução">Resolução</option><option value="Parecer">Parecer</option><option value="Ata">Ata</option><option value="Lei Municipal">Lei Municipal</option><option value="Regimento Interno">Regimento Interno</option><option value="Portaria">Portaria</option><option value="Edital">Edital</option>
+                </select>
+                <input id="adm-act-number" type="text" required placeholder="Nº/Ano" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-sm" />
+                <input id="adm-act-date" type="date" required class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-sm" />
+              </div>
+              <input id="adm-act-title" type="text" required placeholder="Título / Ementa Resumida" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-sm" />
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <input id="adm-act-rapporteur" type="text" required placeholder="Relator(a)" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-sm" />
+                <select id="adm-act-status" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-sm">
+                  <option value="Vigente">Vigente</option><option value="Aprovado">Aprovado</option><option value="Em Consulta">Em Consulta</option><option value="Revogado">Revogado</option>
+                </select>
+              </div>
+              <div>
+                <input id="adm-act-doc-url" type="text" placeholder="URL do PDF ou envie abaixo" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-sm" />
+                <label class="mt-1.5 inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-cmeBlue-50 text-cmeBlue-800 border border-cmeBlue-200 text-xs font-semibold cursor-pointer">
+                  <span>Carregar PDF</span><input id="adm-act-doc-file" type="file" accept="application/pdf" class="hidden" />
+                </label>
+                <span id="adm-act-doc-file-status" class="text-xs text-slate-500 ml-1"></span>
+              </div>
+              <textarea id="adm-act-body" rows="3" required placeholder="Texto / Ementa Integral" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-sm"></textarea>
+              <button type="submit" class="w-full py-2.5 rounded-xl bg-cmeGreen-700 hover:bg-cmeGreen-800 text-white text-sm font-bold cursor-pointer">Publicar Ato</button>
+            </form>
+
+            <form id="admin-school-form" class="p-5 rounded-2xl border border-slate-200 bg-slate-50/60 space-y-3.5">
+              <h3 class="font-bold text-slate-900 text-base">(b) Cadastrar / Atualizar Escola</h3>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <input id="adm-school-name" type="text" required placeholder="Nome da Escola *" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-sm" />
+                <input id="adm-school-zone" type="text" placeholder="Localidade / Zona" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-sm" />
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <input id="adm-school-modalities" type="text" placeholder="Etapas / Modalidades" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-sm" />
+                <select id="adm-school-status" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-sm">
+                  <option value="Aprovado">Aprovado pelo CME</option><option value="Em Análise">Em Análise</option><option value="Cadastrada">Cadastrada</option>
+                </select>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div>
+                  <input id="adm-school-ppp-url" type="text" placeholder="PDF do PPP" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-sm" />
+                  <label class="mt-1.5 inline-flex items-center px-2.5 py-1.5 rounded-lg bg-cmeGreen-50 text-cmeGreen-800 border border-cmeGreen-200 text-xs font-semibold cursor-pointer">
+                    <span>Carregar PPP</span><input id="adm-school-ppp-file" type="file" accept="application/pdf" class="hidden" />
+                  </label>
+                  <span id="adm-school-ppp-file-status" class="text-xs text-slate-500 ml-1"></span>
+                </div>
+                <div>
+                  <input id="adm-school-regiment-url" type="text" placeholder="PDF do Regimento" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-sm" />
+                  <label class="mt-1.5 inline-flex items-center px-2.5 py-1.5 rounded-lg bg-cmeBlue-50 text-cmeBlue-800 border border-cmeBlue-200 text-xs font-semibold cursor-pointer">
+                    <span>Carregar Regimento</span><input id="adm-school-regiment-file" type="file" accept="application/pdf" class="hidden" />
+                  </label>
+                  <span id="adm-school-regiment-file-status" class="text-xs text-slate-500 ml-1"></span>
+                </div>
+              </div>
+              <button type="submit" class="w-full py-2.5 rounded-xl bg-cmeGreen-700 hover:bg-cmeGreen-800 text-white text-sm font-bold cursor-pointer">Salvar Escola</button>
+            </form>
+
+            <form id="admin-process-form" class="p-5 rounded-2xl border border-slate-200 bg-slate-50/60 space-y-3.5">
+              <h3 class="font-bold text-slate-900 text-base">(c) Cadastrar ou Atualizar Processo Escolar</h3>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <input id="adm-proc-code" type="text" required placeholder="Protocolo (ex.: CME-2026/0001)" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-sm" />
+                <select id="adm-proc-status" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-sm">
+                  <option value="Em Análise Técnica">Em Análise Técnica</option><option value="Comissão Temática">Comissão Temática</option><option value="Diligência / Complementação">Diligência / Complementação</option><option value="Aprovado em Plenário">Aprovado em Plenário</option>
+                </select>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <input id="adm-proc-school" type="text" required placeholder="Unidade Escolar" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-sm" />
+                <input id="adm-proc-subject" type="text" required placeholder="Assunto" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-sm" />
+              </div>
+              <input id="adm-proc-rapporteur" type="text" required placeholder="Parecerista / Relator(a)" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-sm" />
+              <input id="adm-proc-note" type="text" required placeholder="Novo marco na linha do tempo" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-sm" />
+              <button type="submit" class="w-full py-2.5 rounded-xl bg-cmeBlue-700 hover:bg-cmeBlue-800 text-white text-sm font-bold cursor-pointer">Salvar Processo</button>
+            </form>
+
+            <div class="p-5 rounded-2xl border border-slate-200 bg-slate-50/60 space-y-4">
+              <form id="admin-news-form" class="space-y-3.5">
+                <h3 class="font-bold text-slate-900 text-base">(d) Publicar Notícia, Aviso ou Convocação (Mural)</h3>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  <select id="adm-news-tag" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-sm">
+                    <option value="Comunicado Oficial">Comunicado Oficial</option><option value="Convocação">Convocação</option><option value="Formação e Debate">Formação e Debate</option><option value="Audiência Pública">Audiência Pública</option>
+                  </select>
+                  <input id="adm-news-date" type="date" required class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-sm" />
+                </div>
+                <input id="adm-news-title" type="text" required placeholder="Título" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-sm" />
+                <textarea id="adm-news-body" rows="3" required placeholder="Conteúdo" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-sm"></textarea>
+                <div>
+                  <label for="adm-news-image-url" class="block text-xs font-semibold text-slate-700 mb-1">Foto / Imagem de Capa (opcional)</label>
+                  <input id="adm-news-image-url" type="text" placeholder="Envie a imagem abaixo ou cole um link https://..." class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-sm" />
+                  <div class="mt-1.5 flex flex-wrap items-center gap-2">
+                    <label class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-cmeBlue-50 text-cmeBlue-800 border border-cmeBlue-200 text-xs font-semibold cursor-pointer">
+                      <span>Carregar Imagem</span><input id="adm-news-image-file" type="file" accept="image/*" class="hidden" />
+                    </label>
+                    <span id="adm-news-image-file-status" class="text-xs text-slate-500"></span>
+                  </div>
+                  <img id="adm-news-image-preview" src="" alt="Pré-visualização da imagem" class="hidden mt-2 w-full max-h-40 object-cover rounded-xl border border-slate-200" />
+                </div>
+                <button type="submit" class="w-full py-2.5 rounded-xl bg-cmeGreen-700 hover:bg-cmeGreen-800 text-white text-sm font-bold cursor-pointer">Publicar no Mural</button>
+              </form>
+              <div class="pt-3 border-t border-slate-200 space-y-2.5">
+                <div class="flex items-center justify-between">
+                  <h4 class="text-xs font-bold uppercase tracking-wider text-slate-700">Gerenciar Mural</h4>
+                  <span id="admin-news-count" class="text-[11px] font-semibold text-slate-500">0 itens</span>
+                </div>
+                <div id="admin-news-list" class="space-y-2 max-h-64 overflow-y-auto pr-1"></div>
+              </div>
+            </div>
+
+            <div class="p-5 rounded-2xl border border-slate-200 bg-slate-50/60 space-y-4 lg:col-span-2">
+              <form id="admin-agenda-form" class="space-y-3.5">
+                <h3 class="font-bold text-slate-900 text-base">(e) Agendar Reuniões e Eventos</h3>
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                  <input id="adm-agenda-date" type="text" required placeholder="Data / Horário" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-sm" />
+                  <input id="adm-agenda-title" type="text" required placeholder="Título" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-sm" />
+                  <input id="adm-agenda-place" type="text" required placeholder="Local" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-sm" />
+                </div>
+                <button type="submit" class="px-5 py-2.5 rounded-xl bg-cmeBlue-700 hover:bg-cmeBlue-800 text-white text-sm font-bold cursor-pointer">Adicionar à Agenda</button>
+              </form>
+              <div class="pt-3 border-t border-slate-200 space-y-2.5">
+                <div class="flex items-center justify-between">
+                  <h4 class="text-xs font-bold uppercase tracking-wider text-slate-700">Eventos Cadastrados</h4>
+                  <span id="admin-agenda-count" class="text-[11px] font-semibold text-slate-500">0 eventos</span>
+                </div>
+                <div id="admin-agenda-list" class="grid grid-cols-1 md:grid-cols-2 gap-2.5 max-h-60 overflow-y-auto pr-1"></div>
+              </div>
+            </div>
+
+            <div class="p-5 rounded-2xl border border-slate-200 bg-slate-50/60 space-y-3.5 lg:col-span-2">
+              <h3 class="font-bold text-slate-900 text-base">(f) Responder Manifestações da Ouvidoria</h3>
+              <div id="admin-ombudsman-list" class="space-y-3 max-h-80 overflow-y-auto pr-1"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="detail-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/60 p-4" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="bg-white hc-card rounded-2xl max-w-2xl w-full max-h-[88vh] overflow-y-auto p-6 shadow-2xl border border-slate-200 space-y-4">
+      <div class="flex items-start justify-between gap-4 border-b border-slate-100 pb-3">
+        <div>
+          <span id="modal-badge" class="inline-block px-2.5 py-0.5 rounded-md text-xs font-bold bg-cmeBlue-100 text-cmeBlue-800 mb-1"></span>
+          <h3 id="modal-title" class="text-lg sm:text-xl font-extrabold text-slate-900"></h3>
+          <p id="modal-meta" class="text-xs text-slate-500 mt-0.5"></p>
+        </div>
+        <button type="button" id="btn-close-modal" aria-label="Fechar janela" class="p-2 rounded-xl hover:bg-slate-100 text-slate-600 font-bold cursor-pointer">✕</button>
+      </div>
+      <img id="modal-image" src="" alt="Imagem da publicação" class="hidden w-full max-h-72 object-cover rounded-xl border border-slate-200" />
+      <div id="modal-body" class="text-sm text-slate-700 leading-relaxed whitespace-pre-line"></div>
+      <div class="pt-3 border-t border-slate-100 flex flex-wrap justify-end gap-2.5 no-print">
+        <button type="button" id="btn-modal-download" class="px-4 py-2 rounded-xl bg-cmeGreen-700 hover:bg-cmeGreen-800 text-white text-xs font-bold cursor-pointer">Baixar Texto (.TXT)</button>
+        <button type="button" id="btn-modal-print" class="px-4 py-2 rounded-xl bg-cmeBlue-700 hover:bg-cmeBlue-800 text-white text-xs font-bold cursor-pointer">Imprimir / PDF</button>
+        <button type="button" id="btn-modal-close-footer" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-bold cursor-pointer">Fechar</button>
+      </div>
+    </div>
+  </div>
+
+  <footer class="bg-cmeBlue-900 text-sky-100 mt-12 border-t border-cmeBlue-800 no-print">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 grid grid-cols-1 md:grid-cols-3 gap-6 text-sm">
+      <div class="space-y-2 flex items-start gap-3.5">
+        <div class="logo-tile w-16 h-16 rounded-2xl bg-white p-1.5 shrink-0 flex items-center justify-center shadow-sm">
+          <img src="" data-cme-logo alt="Logo oficial do CME Juruá-AM" class="w-full h-full object-contain" />
+        </div>
+        <div class="space-y-1">
+          <p class="font-extrabold text-white text-base">CME — Conselho Municipal de Educação</p>
+          <p class="text-sky-200 text-xs leading-relaxed">Rua Francisco de Paula, 98, Centro, Juruá/AM — CEP 69.520-000.</p>
+        </div>
+      </div>
+      <div class="space-y-1.5 text-xs">
+        <p class="font-bold text-white uppercase tracking-wider">Navegação Rápida</p>
+        <div class="flex flex-wrap gap-x-4 gap-y-1.5">
+          <button type="button" data-tab="inicio" class="nav-trigger hover:underline cursor-pointer">Início</button>
+          <button type="button" data-tab="conselho" class="nav-trigger hover:underline cursor-pointer">O Conselho</button>
+          <button type="button" data-tab="legislacao" class="nav-trigger hover:underline cursor-pointer">Legislação</button>
+          <button type="button" data-tab="servicos" class="nav-trigger hover:underline cursor-pointer">Processos</button>
+          <button type="button" data-tab="controle" class="nav-trigger hover:underline cursor-pointer">Controle Social</button>
+          <button type="button" data-tab="ouvidoria" class="nav-trigger hover:underline cursor-pointer">Ouvidoria</button>
+        </div>
+      </div>
+      <div class="space-y-1 text-xs text-sky-200">
+        <p class="font-bold text-white uppercase tracking-wider">Transparência e Dados</p>
+        <p>Articulação: SEMED Juruá • CACS/FUNDEB • APMC • Conselho Tutelar</p>
+        <p>Persistência em tempo real via Firebase Realtime Database.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      "use strict";
+
+      const DARK_MODE_KEY = "cme_jurua_am_dark_mode_v1";
+      const firebaseConfig = {
+        apiKey: "AIzaSyAvEEv-yVM7alrSZIdT-9HE0ceztPlQdhE",
+        authDomain: "cme-jurua.firebaseapp.com",
+        databaseURL: "https://cme-jurua-default-rtdb.firebaseio.com",
+        projectId: "cme-jurua",
+        storageBucket: "cme-jurua.firebasestorage.app",
+        messagingSenderId: "374854203839",
+        appId: "1:374854203839:web:49b6b9f71c257b4958090a"
+      };
+      const CLOUDINARY_CLOUD_NAME = "b9avmnwy";
+      const CLOUDINARY_UPLOAD_PRESET = "cme_jurua_docs";
+
+      let firebaseReady = false, auth = null, db = null;
+      try {
+        firebase.initializeApp(firebaseConfig);
+        auth = firebase.auth();
+        db = firebase.database();
+        firebaseReady = true;
+      } catch (err) {
+        console.error("Firebase não configurado:", err);
+      }
+
+      const OFFICIAL_CME_LOGO_DATA_URI =
+        "data:image/svg+xml;charset=utf-8," +
+        encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 440" width="400" height="440"><defs><radialGradient id="cmeGlow" cx="50%" cy="38%" r="45%"><stop offset="0%" stop-color="#d9f99d"/><stop offset="52%" stop-color="#84cc16"/><stop offset="100%" stop-color="#15803d"/></radialGradient><linearGradient id="cmeRing" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#65a30d"/><stop offset="48%" stop-color="#1d4ed8"/><stop offset="100%" stop-color="#16a34a"/></linearGradient></defs><rect width="400" height="440" rx="36" fill="#ffffff"/><ellipse cx="200" cy="216" rx="172" ry="194" fill="none" stroke="url(#cmeRing)" stroke-width="14"/><ellipse cx="200" cy="216" rx="156" ry="178" fill="#ffffff"/><path d="M 56 206 C 56 104, 120 48, 200 48 C 280 48, 344 104, 344 206 C 322 222, 294 226, 266 220 L 200 198 L 134 220 C 106 226, 78 222, 56 206 Z" fill="url(#cmeGlow)"/><circle cx="200" cy="96" r="24" fill="#1d4ed8"/><path d="M 118 112 L 154 148 L 176 138 L 224 138 L 246 148 L 282 112 L 293 123 L 250 168 L 234 162 L 234 214 L 166 214 L 166 162 L 150 168 L 107 123 Z" fill="#1d4ed8"/><path d="M 74 176 C 118 168, 162 174, 200 194 C 238 174, 282 168, 326 176 L 326 266 C 282 254, 238 256, 200 276 C 162 256, 118 254, 74 266 Z" fill="#ffffff" stroke="#1d4ed8" stroke-width="12" stroke-linejoin="round"/><path d="M 200 194 L 200 276" stroke="#1d4ed8" stroke-width="10" stroke-linecap="round"/><text x="200" y="330" text-anchor="middle" font-family="Arial, sans-serif" font-weight="800" font-size="30" fill="#15803d">CONSELHO</text><text x="200" y="358" text-anchor="middle" font-family="Arial, sans-serif" font-weight="800" font-size="27" fill="#15803d">MUNICIPAL</text><text x="200" y="383" text-anchor="middle" font-family="Arial, sans-serif" font-weight="700" font-size="21" fill="#16a34a">DE EDUCAÇÃO</text><text x="200" y="414" text-anchor="middle" font-family="Arial, sans-serif" font-weight="900" font-size="26" fill="#1d4ed8">JURUÁ-AM</text></svg>`);
+
+      function getDefaultState() {
+        return {
+          logoUrl: OFFICIAL_CME_LOGO_DATA_URI,
+          kpis: { meetingsInYear: 0, monitoredSchools: 1 },
+          schools: [{ id: "school-sao-jose", name: "Escola Municipal São José", zone: "Juruá-AM", modalities: "Educação Infantil e Ensino Fundamental", status: "Cadastrada", approvalRef: "", approvalDate: "", pppUrl: "", regimentUrl: "" }],
+          members: [
+            { id: "mem-1", segment: "Poder Público", name: "SEMED Juruá (Titular / Suplente)", role: "Inciso I — Lei nº 367/2009" },
+            { id: "mem-2", segment: "Pais/Responsáveis", name: "APMC das Escolas Municipais (Titular / Suplente)", role: "Inciso II — Lei nº 367/2009" },
+            { id: "mem-3", segment: "Sociedade Civil", name: "CACS / FUNDEB (Titular / Suplente)", role: "Inciso III — Lei nº 367/2009" },
+            { id: "mem-4", segment: "Poder Público", name: "SEDUC-AM no Município (Titular / Suplente)", role: "Inciso IV — Lei nº 367/2009" },
+            { id: "mem-5", segment: "Sociedade Civil", name: "Conselho Tutelar (Titular / Suplente)", role: "Inciso V — Lei nº 367/2009" },
+            { id: "mem-6", segment: "Magistério", name: "Sindicato dos Professores (Titular / Suplente)", role: "Inciso VI — Lei nº 367/2009" },
+            { id: "mem-7", segment: "Poder Público", name: "Secretaria Municipal de Trabalho e Ação Social (Titular / Suplente)", role: "Inciso VII — Lei nº 367/2009" }
+          ],
+          acts: [
+            { id: "act-lei-297-2003", type: "Lei Municipal", number: "297/2003", year: "2003", date: "2003-04-16", category: "Criação e Organização do CME", approvalRef: "Prefeitura de Juruá", title: "Criação do Conselho Municipal de Educação de Juruá", rapporteur: "Gabinete do Prefeito", status: "Vigente", docUrl: "", body: "Lei Municipal nº 297, de 16 de abril de 2003. Cria o CME como órgão integrante do Sistema Municipal de Ensino." },
+            { id: "act-lei-367-2009", type: "Lei Municipal", number: "367/2009", year: "2009", date: "2009-11-16", category: "Criação e Organização do CME", approvalRef: "Prefeitura de Juruá", title: "Nova redação aos arts. 6º e 8º da Lei nº 297/2003", rapporteur: "Gabinete do Prefeito", status: "Vigente", docUrl: "", body: "Lei nº 367/2009. Define composição de 7 membros titulares e suplentes com mandato de 3 anos." },
+            { id: "act-regimento-interno-2011", type: "Regimento Interno", number: "001/2011", year: "2011", date: "2011-04-19", category: "Criação e Organização do CME", approvalRef: "Plenário do CME-JU", title: "Regimento Interno do CME de Juruá-AM", rapporteur: "Plenário do CME-JU", status: "Vigente", docUrl: "", body: "Regimento Interno do Conselho Municipal de Educação de Juruá-AM (Arts. 1º a 45)." }
+          ],
+          processes: [],
+          monitoring: [
+            { axis: "Gestão Escolar", unit: "Sistema Municipal de Ensino", articulation: "CME • SEMED • APMC", status: "Em Acompanhamento", note: "Acompanhamento de PPPs e regimentos." },
+            { axis: "Frequência e Diário", unit: "Escolas da Rede Municipal", articulation: "CME • SEMED • Conselho Tutelar", status: "Monitorado", note: "Acompanhamento de frequência e permanência." },
+            { axis: "Infraestrutura", unit: "Unidades Escolares", articulation: "CME • SEMED • CACS/FUNDEB", status: "Em Acompanhamento", note: "Acompanhamento da oferta e recursos." },
+            { axis: "Metas do PME", unit: "Plano Municipal de Educação", articulation: "CME • SEMED • Sociedade Civil", status: "Vigente", note: "Monitoramento do PME de Juruá-AM." }
+          ],
+          news: [],
+          agenda: [],
+          ombudsman: []
+        };
+      }
+
+      let state = getDefaultState();
+      let activeMuralTag = "Todos";
+      let activeCouncilSegment = "Todos";
+      let currentModalPayload = null;
+
+      function objectToSortedArray(obj, sortFn) {
+        if (!obj) return [];
+        const arr = Object.keys(obj).map((id) => ({ id, ...obj[id] }));
+        return typeof sortFn === "function" ? arr.sort(sortFn) : arr;
+      }
+
+      function escapeHtml(str) {
+        return String(str ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#039;");
+      }
+
+      function formatDateBr(iso) {
+        if (!iso) return "";
+        const p = iso.split("-");
+        return p.length === 3 ? `${p[2]}/${p[1]}/${p[0]}` : iso;
+      }
+
+      function showToast(message, type = "info") {
+        const c = document.getElementById("toast-container");
+        if (!c) return;
+        const t = document.createElement("div");
+        t.className = `px-4 py-3 rounded-xl border shadow-lg text-xs sm:text-sm font-medium ${type === "error" ? "bg-red-900 text-white border-red-700" : "bg-cmeBlue-900 text-white border-cmeGreen-500"}`;
+        t.textContent = message;
+        c.appendChild(t);
+        setTimeout(() => t.remove(), 3600);
+      }
+
+      function applyLogo() {
+        const src = (state && state.logoUrl) ? state.logoUrl : OFFICIAL_CME_LOGO_DATA_URI;
+        document.querySelectorAll("img[data-cme-logo]").forEach((img) => {
+          img.onerror = function () { this.onerror = null; this.src = OFFICIAL_CME_LOGO_DATA_URI; };
+          if (img.getAttribute("src") !== src) img.setAttribute("src", src);
+        });
+        const fav = document.getElementById("cme-favicon");
+        if (fav && fav.getAttribute("href") !== src) fav.setAttribute("href", src);
+      }
+
+      // Acessibilidade
+      let fontScale = 1;
+      document.getElementById("btn-font-dec").addEventListener("click", () => { fontScale = Math.max(0.9, +(fontScale - 0.05).toFixed(2)); document.documentElement.style.setProperty("--font-scale", fontScale); });
+      document.getElementById("btn-font-reset").addEventListener("click", () => { fontScale = 1; document.documentElement.style.setProperty("--font-scale", 1); });
+      document.getElementById("btn-font-inc").addEventListener("click", () => { fontScale = Math.min(1.2, +(fontScale + 0.05).toFixed(2)); document.documentElement.style.setProperty("--font-scale", fontScale); });
+      document.getElementById("btn-high-contrast").addEventListener("click", (e) => {
+        const active = document.body.classList.toggle("high-contrast");
+        e.currentTarget.setAttribute("aria-pressed", String(active));
+      });
+      document.getElementById("btn-dark-mode").addEventListener("click", (e) => {
+        const next = !document.body.classList.contains("dark-mode");
+        document.body.classList.toggle("dark-mode", next);
+        e.currentTarget.setAttribute("aria-pressed", String(next));
+        document.getElementById("label-dark-mode").textContent = next ? "Modo Claro" : "Modo Escuro";
+        try { localStorage.setItem(DARK_MODE_KEY, next ? "1" : "0"); } catch (_) {}
+      });
+
+      // Navegação por abas
+      function setActiveTab(tabName) {
+        document.querySelectorAll(".page-section").forEach((s) => s.classList.add("hidden"));
+        const target = document.getElementById(`section-${tabName}`);
+        if (target) target.classList.remove("hidden");
+        document.querySelectorAll(".nav-trigger").forEach((b) => {
+          b.classList.toggle("tab-active", b.dataset.tab === tabName);
+        });
+        const drawer = document.getElementById("mobile-nav-drawer");
+        if (drawer && !drawer.classList.contains("hidden")) {
+          drawer.classList.add("hidden");
+          document.getElementById("icon-hamburger").classList.remove("hidden");
+          document.getElementById("icon-close").classList.add("hidden");
+        }
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+      document.querySelectorAll(".nav-trigger").forEach((b) => b.addEventListener("click", () => b.dataset.tab && setActiveTab(b.dataset.tab)));
+      document.getElementById("btn-mobile-menu").addEventListener("click", function () {
+        const drawer = document.getElementById("mobile-nav-drawer");
+        const isHidden = drawer.classList.toggle("hidden");
+        this.setAttribute("aria-expanded", String(!isHidden));
+        document.getElementById("icon-hamburger").classList.toggle("hidden", !isHidden);
+        document.getElementById("icon-close").classList.toggle("hidden", isHidden);
+      });
+
+      // Modal
+      function openDetailModal({ badge, title, meta, body, imageUrl }) {
+        currentModalPayload = { badge, title, meta, body };
+        document.getElementById("modal-badge").textContent = badge || "Documento Oficial";
+        document.getElementById("modal-title").textContent = title || "";
+        document.getElementById("modal-meta").textContent = meta || "";
+        document.getElementById("modal-body").textContent = body || "";
+        const img = document.getElementById("modal-image");
+        if (imageUrl) { img.src = imageUrl; img.classList.remove("hidden"); } else { img.src = ""; img.classList.add("hidden"); }
+        const m = document.getElementById("detail-modal");
+        m.classList.remove("hidden"); m.classList.add("flex");
+      }
+      function closeDetailModal() {
+        const m = document.getElementById("detail-modal");
+        m.classList.add("hidden"); m.classList.remove("flex");
+      }
+      document.getElementById("btn-close-modal").addEventListener("click", closeDetailModal);
+      document.getElementById("btn-modal-close-footer").addEventListener("click", closeDetailModal);
+      document.getElementById("detail-modal").addEventListener("click", (e) => { if (e.target.id === "detail-modal") closeDetailModal(); });
+      document.getElementById("btn-modal-print").addEventListener("click", () => window.print());
+      document.getElementById("btn-modal-download").addEventListener("click", () => {
+        if (!currentModalPayload) return;
+        const blob = new Blob([`${currentModalPayload.badge}\n${currentModalPayload.title}\n${currentModalPayload.meta}\n\n${currentModalPayload.body}`], { type: "text/plain;charset=utf-8" });
+        const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "cme-jurua-documento.txt"; a.click();
+      });
+
+      // Mural
+      document.querySelectorAll(".mural-filter-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          activeMuralTag = btn.dataset.tag || "Todos";
+          document.querySelectorAll(".mural-filter-btn").forEach((b) => {
+            b.className = "mural-filter-btn px-3 py-1 rounded-full text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 cursor-pointer transition";
+          });
+          btn.className = "mural-filter-btn px-3 py-1 rounded-full text-xs font-bold bg-cmeGreen-700 text-white cursor-pointer transition";
+          renderHomeMural();
+        });
+      });
+
+      function renderHomeMural() {
+        const box = document.getElementById("home-news-list");
+        if (!box) return;
+        const filtered = activeMuralTag === "Todos" ? state.news : state.news.filter((n) => n.tag === activeMuralTag);
+        if (!filtered.length) {
+          box.innerHTML = `<div class="p-6 rounded-xl border border-dashed border-slate-300 bg-slate-50/50 text-center text-xs sm:text-sm text-slate-600">Nenhum comunicado publicado no mural até o momento.</div>`;
+          return;
+        }
+        box.innerHTML = filtered.slice(0, 6).map((n, idx) => {
+          const isFeat = idx === 0 && activeMuralTag === "Todos";
+          const imgHtml = n.imageUrl ? `<img src="${escapeHtml(n.imageUrl)}" alt="${escapeHtml(n.title)}" class="w-full h-40 sm:h-48 object-cover rounded-lg border border-slate-200/80 mb-2" loading="lazy" />` : "";
+          return `<article data-news-id="${escapeHtml(n.id)}" class="mural-card-item p-4 rounded-xl border transition cursor-pointer space-y-2 ${isFeat ? "border-cmeGreen-300 bg-cmeGreen-50/50" : "border-slate-200/90 bg-slate-50/50"}">
+            ${imgHtml}
+            <div class="flex items-center justify-between gap-2 text-xs">
+              <span class="px-2 py-0.5 rounded font-bold bg-cmeGreen-100 text-cmeGreen-800">${escapeHtml(n.tag)}</span>
+              <span class="text-slate-500">${escapeHtml(formatDateBr(n.date))}</span>
+            </div>
+            <h4 class="font-bold text-slate-900 text-sm sm:text-base">${escapeHtml(n.title)}</h4>
+            <p class="text-xs sm:text-sm text-slate-600 hc-muted line-clamp-3">${escapeHtml(n.body)}</p>
+          </article>`;
+        }).join("");
+        document.querySelectorAll(".mural-card-item").forEach((c) => c.addEventListener("click", () => {
+          const item = state.news.find((x) => x.id === c.dataset.newsId);
+          if (item) openDetailModal({ badge: item.tag, title: item.title, meta: `Publicado em ${formatDateBr(item.date)} | CME Juruá-AM`, body: item.body, imageUrl: item.imageUrl || "" });
+        }));
+      }
+
+      function renderHome() {
+        const activeProc = state.processes.filter((p) => p.status !== "Aprovado em Plenário").length;
+        const cards = [
+          { label: "Atos Normativos Publicados", value: state.acts.length, sub: "Leis, Regimento e resoluções", accent: "border-l-4 border-l-cmeGreen-700" },
+          { label: "Processos em Tramitação", value: activeProc, sub: `De ${state.processes.length} protocolos`, accent: "border-l-4 border-l-cmeBlue-700" },
+          { label: "Composição Legal", value: "7 Membros", sub: `${state.schools.length} escola(s) cadastrada(s)`, accent: "border-l-4 border-l-cmeGreen-600" },
+          { label: "Reuniões Plenárias no Ano", value: state.kpis.meetingsInYear || 0, sub: "Sessões ordinárias mensais", accent: "border-l-4 border-l-cmeBlue-600" }
+        ];
+        document.getElementById("home-kpis").innerHTML = cards.map((c) => `<div class="bg-white hc-card rounded-2xl border border-slate-200 p-5 shadow-sm ${c.accent}"><p class="text-xs font-semibold text-slate-500">${escapeHtml(c.label)}</p><p class="text-3xl font-extrabold text-slate-900 mt-1">${escapeHtml(c.value)}</p><p class="text-xs text-slate-600 mt-1">${escapeHtml(c.sub)}</p></div>`).join("");
+        renderHomeMural();
+        const ab = document.getElementById("home-agenda-list");
+        ab.innerHTML = state.agenda.length ? state.agenda.slice(0, 4).map((a) => `<div class="p-3.5 rounded-xl border border-slate-200 bg-cmeBlue-50/40"><p class="text-xs font-bold text-cmeBlue-800">${escapeHtml(a.date)}</p><p class="text-sm font-bold text-slate-900">${escapeHtml(a.title)}</p><p class="text-xs text-slate-600">${escapeHtml(a.place)}</p></div>`).join("") : `<div class="p-4 rounded-xl border border-slate-200 text-xs text-slate-600">Nenhuma reunião agendada no momento.</div>`;
+      }
+
+      function renderCouncilMembers() {
+        const g = document.getElementById("council-members-grid");
+        const list = activeCouncilSegment === "Todos" ? state.members : state.members.filter((m) => m.segment === activeCouncilSegment);
+        g.innerHTML = list.map((m) => `<div class="p-4 rounded-xl border border-slate-200 bg-slate-50/60 space-y-1"><span class="inline-block px-2 py-0.5 rounded text-[11px] font-bold bg-cmeBlue-100 text-cmeBlue-900">${escapeHtml(m.segment)}</span><h4 class="font-bold text-slate-900 text-sm">${escapeHtml(m.name)}</h4><p class="text-xs text-slate-600">${escapeHtml(m.role)}</p></div>`).join("");
+      }
+      document.querySelectorAll(".council-filter-btn").forEach((btn) => btn.addEventListener("click", () => {
+        activeCouncilSegment = btn.dataset.segment || "Todos";
+        document.querySelectorAll(".council-filter-btn").forEach((b) => { b.className = "council-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 cursor-pointer"; });
+        btn.className = "council-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-cmeBlue-700 text-white cursor-pointer";
+        renderCouncilMembers();
+      }));
+
+      function renderSchoolsDirectory() {
+        const f = document.getElementById("schools-approval-filter").value;
+        const list = f === "Todos" ? state.schools : state.schools.filter((s) => (s.status || "Cadastrada") === f);
+        document.getElementById("schools-count-badge").textContent = `${list.length} escola(s)`;
+        document.getElementById("schools-directory-list").innerHTML = list.map((s) => `<article class="p-4 rounded-2xl border border-slate-200 bg-slate-50/60 space-y-2"><div class="flex justify-between gap-2"><h4 class="font-bold text-slate-900">${escapeHtml(s.name)}</h4><span class="px-2 py-0.5 rounded-full text-xs font-bold bg-cmeBlue-100 text-cmeBlue-900">${escapeHtml(s.status || "Cadastrada")}</span></div><p class="text-xs text-slate-600">${escapeHtml(s.zone || "Juruá-AM")} • ${escapeHtml(s.modalities || "Rede Municipal")}</p><div class="flex gap-2">${s.pppUrl ? `<a href="${escapeHtml(s.pppUrl)}" target="_blank" class="px-3 py-1 rounded-lg bg-cmeGreen-700 text-white text-xs font-bold">Abrir PPP</a>` : ""}${s.regimentUrl ? `<a href="${escapeHtml(s.regimentUrl)}" target="_blank" class="px-3 py-1 rounded-lg bg-cmeBlue-700 text-white text-xs font-bold">Abrir Regimento</a>` : ""}</div></article>`).join("");
+      }
+      document.getElementById("schools-approval-filter").addEventListener("change", renderSchoolsDirectory);
+
+      function renderActs() {
+        const q = document.getElementById("acts-search").value.trim().toLowerCase();
+        const tf = document.getElementById("acts-type-filter").value;
+        const yf = document.getElementById("acts-year-filter").value;
+        const list = state.acts.filter((a) => (tf === "Todos" || a.type === tf) && (yf === "Todos" || (a.year || (a.date || "").slice(0, 4)) === yf) && (!q || `${a.type} ${a.number} ${a.title} ${a.body}`.toLowerCase().includes(q)));
+        document.getElementById("acts-count-badge").textContent = `${list.length} ato(s) listado(s)`;
+        document.getElementById("acts-list").innerHTML = list.map((a) => `<article class="p-4 rounded-2xl border border-slate-200 bg-white flex flex-col sm:flex-row sm:items-center justify-between gap-3"><div><span class="px-2 py-0.5 rounded text-xs font-bold bg-cmeBlue-100 text-cmeBlue-900">${escapeHtml(a.type)} nº ${escapeHtml(a.number)}</span> <span class="text-xs text-slate-500">${escapeHtml(formatDateBr(a.date))}</span><h3 class="font-bold text-slate-900 mt-1">${escapeHtml(a.title)}</h3></div><div class="flex gap-2">${a.docUrl ? `<a href="${escapeHtml(a.docUrl)}" target="_blank" class="px-3 py-2 rounded-xl bg-cmeBlue-700 text-white text-xs font-bold">PDF</a>` : ""}<button type="button" data-act-id="${escapeHtml(a.id)}" class="view-act-btn px-3 py-2 rounded-xl bg-cmeGreen-700 text-white text-xs font-bold cursor-pointer">Ler Íntegra</button></div></article>`).join("");
+        document.querySelectorAll(".view-act-btn").forEach((b) => b.addEventListener("click", () => {
+          const act = state.acts.find((x) => x.id === b.dataset.actId);
+          if (act) openDetailModal({ badge: `${act.type} nº ${act.number}`, title: act.title, meta: `Data: ${formatDateBr(act.date)} | ${act.rapporteur}`, body: act.body });
+        }));
+      }
+      ["acts-search", "acts-type-filter", "acts-year-filter"].forEach((id) => document.getElementById(id).addEventListener("input", renderActs));
+
+      function renderProcesses(filterText = "") {
+        const c = document.getElementById("process-results");
+        const q = String(filterText || "").trim().toLowerCase();
+        const list = state.processes.filter((p) => !q || `${p.code} ${p.school} ${p.subject}`.toLowerCase().includes(q));
+        c.innerHTML = list.length ? list.map((p) => `<div class="p-4 rounded-2xl border border-slate-200 bg-slate-50/60 space-y-2"><div class="flex justify-between"><span class="font-bold text-xs text-cmeBlue-800">${escapeHtml(p.code)}</span><span class="px-2 py-0.5 rounded-full text-xs font-bold bg-cmeBlue-100 text-cmeBlue-900">${escapeHtml(p.status)}</span></div><h4 class="font-bold text-slate-900">${escapeHtml(p.school)} — ${escapeHtml(p.subject)}</h4></div>`).join("") : `<div class="p-4 rounded-xl border border-slate-200 text-xs text-slate-600">Nenhum processo encontrado.</div>`;
+      }
+      document.getElementById("process-search-form").addEventListener("submit", (e) => { e.preventDefault(); renderProcesses(document.getElementById("process-query").value); });
+      document.getElementById("btn-show-all-processes").addEventListener("click", () => { document.getElementById("process-query").value = ""; renderProcesses(""); });
+
+      function renderChecklist() {
+        const items = ["Ofício de encaminhamento", "Ata do Conselho Escolar", "Texto do PPP / Regimento", "Quadro de professores", "Ciência técnica da SEMED"];
+        document.getElementById("checklist-items").innerHTML = items.map((it) => `<label class="flex items-start gap-2.5 p-2.5 rounded-xl border border-slate-200 cursor-pointer"><input type="checkbox" class="cme-check mt-0.5" /><span class="text-slate-700">${escapeHtml(it)}</span></label>`).join("");
+        document.querySelectorAll(".cme-check").forEach((b) => b.addEventListener("change", () => {
+          const all = document.querySelectorAll(".cme-check");
+          document.getElementById("checklist-progress").textContent = `${Array.from(all).filter((x) => x.checked).length} de ${all.length} itens conferidos`;
+        }));
+      }
+      document.getElementById("btn-copy-template").addEventListener("click", () => {
+        navigator.clipboard?.writeText("À Presidência do CME Juruá-AM...");
+        showToast("Modelo de requerimento copiado.");
+      });
+
+      function renderMonitoring() {
+        const f = document.getElementById("monitoring-axis-filter").value;
+        const list = f === "Todos" ? state.monitoring : state.monitoring.filter((m) => m.axis === f);
+        document.getElementById("monitoring-cards").innerHTML = state.monitoring.map((m) => `<div class="p-4 rounded-2xl border border-slate-200 bg-slate-50/70 space-y-1"><span class="text-xs font-bold text-cmeBlue-800">${escapeHtml(m.axis)}</span><h3 class="font-bold text-slate-900 text-sm">${escapeHtml(m.unit)}</h3><p class="text-xs text-cmeGreen-800 font-semibold">${escapeHtml(m.articulation)}</p></div>`).join("");
+        document.getElementById("monitoring-table-body").innerHTML = list.map((m) => `<tr><td class="px-4 py-3 font-bold">${escapeHtml(m.axis)}</td><td class="px-4 py-3">${escapeHtml(m.unit)}</td><td class="px-4 py-3 text-cmeBlue-800">${escapeHtml(m.articulation)}</td><td class="px-4 py-3">${escapeHtml(m.status)}</td><td class="px-4 py-3 text-slate-600">${escapeHtml(m.note)}</td></tr>`).join("");
+      }
+      document.getElementById("monitoring-axis-filter").addEventListener("change", renderMonitoring);
+
+      function renderNewsAndAgendaPage() {
+        document.getElementById("news-full-list").innerHTML = state.news.length ? state.news.map((n) => `<article class="p-5 rounded-2xl border border-slate-200 bg-slate-50/60 space-y-2.5"><div class="flex justify-between text-xs"><span class="px-2 py-0.5 rounded font-bold bg-cmeGreen-100 text-cmeGreen-900">${escapeHtml(n.tag)}</span><span>${escapeHtml(formatDateBr(n.date))}</span></div>${n.imageUrl ? `<img src="${escapeHtml(n.imageUrl)}" alt="${escapeHtml(n.title)}" class="w-full max-h-80 object-cover rounded-xl border border-slate-200" loading="lazy" />` : ""}<h3 class="text-lg font-bold text-slate-900">${escapeHtml(n.title)}</h3><p class="text-sm text-slate-700 whitespace-pre-line">${escapeHtml(n.body)}</p></article>`).join("") : `<div class="p-5 rounded-xl border border-slate-200 text-sm text-slate-600">Nenhuma notícia publicada.</div>`;
+        document.getElementById("agenda-full-list").innerHTML = state.agenda.length ? state.agenda.map((a) => `<div class="p-4 rounded-xl border border-slate-200 bg-cmeBlue-50/50"><p class="text-xs font-bold text-cmeBlue-800">${escapeHtml(a.date)}</p><p class="text-sm font-bold text-slate-900">${escapeHtml(a.title)}</p><p class="text-xs text-slate-600">${escapeHtml(a.place)}</p></div>`).join("") : `<div class="p-4 rounded-xl border border-slate-200 text-xs text-slate-600">Nenhum evento agendado.</div>`;
+      }
+
+      // Uploads Cloudinary (PDF e Imagem)
+      function uploadToCloudinary(file, statusEl, targetInput, previewEl, isImage = false) {
+        if (!file) return;
+        if (isImage && (!file.type || !file.type.startsWith("image/"))) { showToast("Selecione uma imagem válida.", "error"); return; }
+        if (!isImage && file.type !== "application/pdf") { showToast("Selecione um arquivo PDF.", "error"); return; }
+        if (statusEl) statusEl.textContent = isImage ? "Enviando imagem..." : "Enviando PDF...";
+        const fd = new FormData(); fd.append("file", file); fd.append("upload_preset", CLOUDINARY_UPLOAD_PRESET);
+        fetch(`https://api.cloudinary.com/v1_1/${CLOUDINARY_CLOUD_NAME}/${isImage ? "image" : "auto"}/upload`, { method: "POST", body: fd })
+          .then((r) => r.json())
+          .then((data) => {
+            if (data && data.secure_url) {
+              targetInput.value = data.secure_url;
+              if (previewEl) { previewEl.src = data.secure_url; previewEl.classList.remove("hidden"); }
+              if (statusEl) statusEl.textContent = "Enviado com sucesso.";
+              showToast("Arquivo enviado com sucesso.");
+            } else { if (statusEl) statusEl.textContent = "Falha no envio."; showToast("Falha no envio ao Cloudinary.", "error"); }
+          })
+          .catch(() => { if (statusEl) statusEl.textContent = "Falha no envio."; showToast("Falha no envio ao Cloudinary.", "error"); });
+      }
+      document.getElementById("adm-act-doc-file")?.addEventListener("change", (e) => { uploadToCloudinary(e.target.files[0], document.getElementById("adm-act-doc-file-status"), document.getElementById("adm-act-doc-url")); e.target.value = ""; });
+      document.getElementById("adm-school-ppp-file")?.addEventListener("change", (e) => { uploadToCloudinary(e.target.files[0], document.getElementById("adm-school-ppp-file-status"), document.getElementById("adm-school-ppp-url")); e.target.value = ""; });
+      document.getElementById("adm-school-regiment-file")?.addEventListener("change", (e) => { uploadToCloudinary(e.target.files[0], document.getElementById("adm-school-regiment-file-status"), document.getElementById("adm-school-regiment-url")); e.target.value = ""; });
+
+      const newsImgInput = document.getElementById("adm-news-image-url");
+      const newsImgPreview = document.getElementById("adm-news-image-preview");
+      const newsImgStatus = document.getElementById("adm-news-image-file-status");
+      document.getElementById("adm-news-image-file")?.addEventListener("change", (e) => { uploadToCloudinary(e.target.files[0], newsImgStatus, newsImgInput, newsImgPreview, true); e.target.value = ""; });
+      newsImgInput?.addEventListener("input", () => {
+        const u = newsImgInput.value.trim();
+        if (u) { newsImgPreview.src = u; newsImgPreview.classList.remove("hidden"); } else { newsImgPreview.src = ""; newsImgPreview.classList.add("hidden"); }
+      });
+
+      function slugify(str) {
+        return String(str || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "") || ("item-" + Date.now());
+      }
+
+      // Admin forms
+      document.getElementById("admin-act-form").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const type = document.getElementById("adm-act-type").value;
+        const number = document.getElementById("adm-act-number").value.trim();
+        const date = document.getElementById("adm-act-date").value;
+        const title = document.getElementById("adm-act-title").value.trim();
+        const rapporteur = document.getElementById("adm-act-rapporteur").value.trim();
+        const status = document.getElementById("adm-act-status").value;
+        const docUrl = document.getElementById("adm-act-doc-url").value.trim();
+        const body = document.getElementById("adm-act-body").value.trim();
+        db.ref("acts").push({ type, number, year: date.slice(0, 4), date, title, rapporteur, status, docUrl, body }).then(() => { e.target.reset(); showToast("Ato publicado."); });
+      });
+      document.getElementById("admin-school-form").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const name = document.getElementById("adm-school-name").value.trim();
+        db.ref("schools/" + slugify(name)).set({
+          name, zone: document.getElementById("adm-school-zone").value.trim() || "Juruá-AM",
+          modalities: document.getElementById("adm-school-modalities").value.trim() || "Rede Municipal",
+          status: document.getElementById("adm-school-status").value,
+          pppUrl: document.getElementById("adm-school-ppp-url").value.trim(),
+          regimentUrl: document.getElementById("adm-school-regiment-url").value.trim()
+        }).then(() => { e.target.reset(); showToast("Escola salva."); });
+      });
+      document.getElementById("admin-process-form").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const code = document.getElementById("adm-proc-code").value.trim();
+        const today = new Date().toISOString().slice(0, 10);
+        db.ref("processes/" + slugify(code)).set({
+          code, school: document.getElementById("adm-proc-school").value.trim(),
+          subject: document.getElementById("adm-proc-subject").value.trim(),
+          rapporteur: document.getElementById("adm-proc-rapporteur").value.trim(),
+          status: document.getElementById("adm-proc-status").value, updatedAt: today,
+          timeline: [{ date: today, step: document.getElementById("adm-proc-note").value.trim() }]
+        }).then(() => { e.target.reset(); showToast("Processo salvo."); });
+      });
+      document.getElementById("admin-news-form").addEventListener("submit", (e) => {
+        e.preventDefault();
+        db.ref("news").push({
+          tag: document.getElementById("adm-news-tag").value,
+          date: document.getElementById("adm-news-date").value,
+          title: document.getElementById("adm-news-title").value.trim(),
+          body: document.getElementById("adm-news-body").value.trim(),
+          imageUrl: newsImgInput.value.trim()
+        }).then(() => {
+          e.target.reset();
+          newsImgStatus.textContent = "";
+          newsImgPreview.src = ""; newsImgPreview.classList.add("hidden");
+          showToast("Notícia publicada no mural.");
+        });
+      });
+      document.getElementById("admin-agenda-form").addEventListener("submit", (e) => {
+        e.preventDefault();
+        db.ref("agenda").push({
+          date: document.getElementById("adm-agenda-date").value.trim(),
+          title: document.getElementById("adm-agenda-title").value.trim(),
+          place: document.getElementById("adm-agenda-place").value.trim()
+        }).then(() => { e.target.reset(); showToast("Evento adicionado."); });
+      });
+      document.getElementById("admin-kpi-form").addEventListener("submit", (e) => {
+        e.preventDefault();
+        db.ref("kpis/meetingsInYear").set(Number(document.getElementById("adm-kpi-meetings").value) || 0).then(() => showToast("Indicador atualizado."));
+      });
+
+      function renderAdminNews() {
+        const listEl = document.getElementById("admin-news-list");
+        document.getElementById("admin-news-count").textContent = `${state.news.length} item(ns)`;
+        listEl.innerHTML = state.news.map((n) => `<div class="p-3 rounded-xl bg-white border border-slate-200 flex items-center justify-between gap-2 text-xs"><div class="flex items-center gap-2 min-w-0">${n.imageUrl ? `<img src="${escapeHtml(n.imageUrl)}" class="w-10 h-10 rounded object-cover shrink-0" />` : ""}<div class="truncate"><strong>${escapeHtml(n.title)}</strong><div class="text-slate-500">${escapeHtml(n.tag)} • ${escapeHtml(formatDateBr(n.date))}</div></div></div><button type="button" data-k="${escapeHtml(n.id)}" class="btn-del-news px-2 py-1 rounded bg-red-50 text-red-700 font-bold cursor-pointer">Excluir</button></div>`).join("");
+        document.querySelectorAll(".btn-del-news").forEach((b) => b.addEventListener("click", () => confirm("Excluir aviso?") && db.ref("news/" + b.dataset.k).remove()));
+      }
+      function renderAdminAgenda() {
+        const listEl = document.getElementById("admin-agenda-list");
+        document.getElementById("admin-agenda-count").textContent = `${state.agenda.length} evento(s)`;
+        listEl.innerHTML = state.agenda.map((a) => `<div class="p-3 rounded-xl bg-white border border-slate-200 flex items-center justify-between gap-2 text-xs"><div class="truncate"><strong>${escapeHtml(a.title)}</strong><div class="text-slate-500">${escapeHtml(a.date)}</div></div><button type="button" data-k="${escapeHtml(a.id)}" class="btn-del-ag px-2 py-1 rounded bg-red-50 text-red-700 font-bold cursor-pointer">Excluir</button></div>`).join("");
+        document.querySelectorAll(".btn-del-ag").forEach((b) => b.addEventListener("click", () => confirm("Excluir evento?") && db.ref("agenda/" + b.dataset.k).remove()));
+      }
+      function renderAdminOmbudsman() {
+        const b = document.getElementById("admin-ombudsman-list");
+        b.innerHTML = state.ombudsman.length ? state.ombudsman.map((o) => `<div class="p-3 rounded-xl bg-white border border-slate-200 space-y-2 text-xs"><div><strong>${escapeHtml(o.protocol)}</strong> — ${escapeHtml(o.category)}</div><p>${escapeHtml(o.message)}</p><div class="flex gap-2"><input type="text" value="${escapeHtml(o.response || "")}" class="omb-in flex-1 px-2 py-1 border rounded" /><button type="button" data-k="${escapeHtml(o.id)}" class="omb-sv px-3 py-1 bg-cmeGreen-700 text-white rounded font-bold cursor-pointer">Salvar</button></div></div>`).join("") : `<p class="text-xs text-slate-500">Nenhuma manifestação.</p>`;
+        document.querySelectorAll(".omb-sv").forEach((btn) => btn.addEventListener("click", () => {
+          const val = btn.parentElement.querySelector(".omb-in").value.trim();
+          if (val) db.ref("ombudsman/" + btn.dataset.k).update({ response: val, status: "Respondido" }).then(() => showToast("Resposta salva."));
+        }));
+      }
+
+      document.getElementById("ombudsman-form").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const protocol = `OUV-CME-2026-${Math.floor(1000 + Math.random() * 9000)}`;
+        const today = new Date().toISOString().slice(0, 10);
+        db.ref("ombudsman").push({
+          protocol, category: document.getElementById("omb-category").value,
+          name: document.getElementById("omb-name").value.trim() || "Anônimo",
+          school: document.getElementById("omb-school").value.trim(),
+          contact: document.getElementById("omb-contact").value.trim(),
+          message: document.getElementById("omb-message").value.trim(),
+          createdAt: today, status: "Em Análise", response: ""
+        }).then(() => {
+          document.getElementById("ombudsman-receipt").classList.remove("hidden");
+          document.getElementById("omb-receipt-code").textContent = `Protocolo: ${protocol}`;
+          e.target.reset();
+        });
+      });
+      document.getElementById("btn-omb-lookup").addEventListener("click", () => {
+        const code = document.getElementById("omb-lookup-input").value.trim().toUpperCase();
+        const f = state.ombudsman.find((o) => o.protocol.toUpperCase() === code);
+        document.getElementById("omb-lookup-result").innerHTML = f ? `<div class="p-3 rounded bg-slate-50 border"><strong>${escapeHtml(f.protocol)}</strong>: ${escapeHtml(f.status)}<p>${escapeHtml(f.message)}</p>${f.response ? `<p class="text-cmeGreen-800"><strong>Resposta:</strong> ${escapeHtml(f.response)}</p>` : ""}</div>` : "Protocolo não encontrado.";
+      });
+
+      document.getElementById("btn-export-json").addEventListener("click", () => {
+        const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([JSON.stringify(state, null, 2)], { type: "application/json" })); a.download = "cme-jurua-backup.json"; a.click();
+      });
+      document.getElementById("btn-export-csv").addEventListener("click", () => {
+        const csv = ["Tipo,Numero,Data,Situacao,Titulo", ...state.acts.map((x) => `${x.type},${x.number},${x.date},${x.status},"${x.title}"`)].join("\n");
+        const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([csv], { type: "text/csv" })); a.download = "cme-jurua-atos.csv"; a.click();
+      });
+      document.getElementById("btn-seed-defaults").addEventListener("click", () => {
+        const d = getDefaultState();
+        const toObj = (arr) => arr.reduce((acc, it) => { acc[it.id || slugify(it.name || it.axis)] = it; return acc; }, {});
+        db.ref().update({ acts: toObj(d.acts), members: toObj(d.members), monitoring: toObj(d.monitoring), schools: toObj(d.schools) }).then(() => showToast("Dados padrão carregados."));
+      });
+
+      function renderAll() {
+        applyLogo(); renderHome(); renderCouncilMembers(); renderSchoolsDirectory(); renderActs();
+        renderProcesses(document.getElementById("process-query").value); renderMonitoring();
+        renderNewsAndAgendaPage(); renderAdminNews(); renderAdminAgenda(); renderAdminOmbudsman();
+      }
+
+      if (firebaseReady) {
+        db.ref("acts").on("value", (s) => { state.acts = s.val() ? objectToSortedArray(s.val(), (a, b) => (b.date || "").localeCompare(a.date || "")) : getDefaultState().acts; renderAll(); });
+        db.ref("schools").on("value", (s) => { state.schools = s.val() ? objectToSortedArray(s.val()) : getDefaultState().schools; renderAll(); });
+        db.ref("members").on("value", (s) => { state.members = s.val() ? objectToSortedArray(s.val()) : getDefaultState().members; renderAll(); });
+        db.ref("monitoring").on("value", (s) => { state.monitoring = s.val() ? objectToSortedArray(s.val()) : getDefaultState().monitoring; renderAll(); });
+        db.ref("news").on("value", (s) => { state.news = s.val() ? objectToSortedArray(s.val(), (a, b) => (b.date || "").localeCompare(a.date || "")) : []; renderAll(); });
+        db.ref("agenda").on("value", (s) => { state.agenda = s.val() ? objectToSortedArray(s.val(), (a, b) => (a.date || "").localeCompare(b.date || "")) : []; renderAll(); });
+        db.ref("processes").on("value", (s) => { state.processes = s.val() ? objectToSortedArray(s.val()) : []; renderAll(); });
+        db.ref("ombudsman").on("value", (s) => { state.ombudsman = s.val() ? objectToSortedArray(s.val()) : []; renderAdminOmbudsman(); });
+        db.ref("kpis").on("value", (s) => { if (s.val()) state.kpis = { ...state.kpis, ...s.val() }; renderHome(); });
+        db.ref("logoUrl").on("value", (s) => { state.logoUrl = s.val() || OFFICIAL_CME_LOGO_DATA_URI; applyLogo(); });
+
+        document.getElementById("admin-login-form").addEventListener("submit", (e) => {
+          e.preventDefault();
+          auth.signInWithEmailAndPassword(document.getElementById("admin-login-email").value.trim(), document.getElementById("admin-login-password").value)
+            .catch(() => { const err = document.getElementById("admin-login-error"); err.textContent = "E-mail ou senha incorretos."; err.classList.remove("hidden"); });
+        });
+        document.getElementById("btn-admin-logout").addEventListener("click", () => auth.signOut());
+        auth.onAuthStateChanged((user) => {
+          if (!user) {
+            document.getElementById("admin-login-box").classList.remove("hidden");
+            document.getElementById("admin-protected-content").classList.add("hidden");
+            document.getElementById("btn-admin-logout").classList.add("hidden");
+            document.getElementById("admin-auth-status").textContent = "";
+            return;
+          }
+          db.ref("admins/" + user.uid).once("value").then((snap) => {
+            if (snap.val() === true) {
+              document.getElementById("admin-login-box").classList.add("hidden");
+              document.getElementById("admin-protected-content").classList.remove("hidden");
+              document.getElementById("btn-admin-logout").classList.remove("hidden");
+              document.getElementById("admin-auth-status").textContent = `Logado(a) como ${user.email}`;
+            } else { showToast("Sem permissão de gestor(a).", "error"); auth.signOut(); }
+          });
+        });
+      }
+
+      renderChecklist();
+      renderAll();
+    })();
+  </script>
+</body>
+</html>
