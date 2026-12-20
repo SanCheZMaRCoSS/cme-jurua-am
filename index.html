@@ -406,17 +406,25 @@
       <!-- Summary Indicators -->
       <div id="home-kpis" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5"></div>
 
-      <!-- Main Grid: News + Agenda & Institutional Articulation -->
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+      <!-- Main Grid: Mural Institucional + Agenda & Institutional Articulation -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
         <div class="lg:col-span-7 bg-white hc-card rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm space-y-4">
-          <div class="flex items-center justify-between gap-2 border-b border-slate-100 pb-3">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-100 pb-3">
             <div>
-              <span class="text-xs font-bold uppercase tracking-wider text-cmeGreen-700">Comunicação Oficial</span>
-              <h3 class="text-lg font-bold text-slate-900">Destaques, Comunicados e Convocações</h3>
+              <span class="text-xs font-bold uppercase tracking-wider text-cmeGreen-700">Mural Institucional • Comunicação Oficial</span>
+              <h3 class="text-lg font-bold text-slate-900">Mural de Notícias, Avisos e Publicações</h3>
             </div>
-            <button type="button" data-tab="noticias" class="nav-trigger text-sm font-semibold text-cmeBlue-700 hover:underline cursor-pointer">
+            <button type="button" data-tab="noticias" class="nav-trigger text-sm font-semibold text-cmeBlue-700 hover:underline cursor-pointer self-start sm:self-auto">
               Ver todas →
             </button>
+          </div>
+          <!-- Mural Category Filter Pills -->
+          <div class="flex flex-wrap gap-1.5" id="home-mural-filters" role="group" aria-label="Filtrar publicações do mural">
+            <button type="button" data-tag="Todos" class="mural-filter-btn px-3 py-1 rounded-full text-xs font-bold bg-cmeGreen-700 text-white cursor-pointer transition">Todos</button>
+            <button type="button" data-tag="Comunicado Oficial" class="mural-filter-btn px-3 py-1 rounded-full text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 cursor-pointer transition">Comunicados</button>
+            <button type="button" data-tag="Convocação" class="mural-filter-btn px-3 py-1 rounded-full text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 cursor-pointer transition">Convocações</button>
+            <button type="button" data-tag="Formação e Debate" class="mural-filter-btn px-3 py-1 rounded-full text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 cursor-pointer transition">Formação</button>
+            <button type="button" data-tag="Audiência Pública" class="mural-filter-btn px-3 py-1 rounded-full text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 cursor-pointer transition">Audiências</button>
           </div>
           <div id="home-news-list" class="space-y-3.5"></div>
         </div>
@@ -531,7 +539,7 @@
         </div>
       </div>
 
-      <!-- Statutory Composition (Lei nº 367/2009, Art. 6º & Regimento Interno, Art. 2º) -->
+      <!-- Statutory Composition -->
       <div class="bg-white hc-card rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-sm space-y-5">
         <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-slate-100 pb-4">
           <div>
@@ -607,7 +615,6 @@
     <!-- ==================== 4. SERVIÇOS ÀS ESCOLAS E PROCESSOS ==================== -->
     <section id="section-servicos" class="page-section hidden space-y-8">
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-        <!-- Left 7 cols: Process Lookup + Guidelines -->
         <div class="lg:col-span-7 bg-white hc-card rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-sm space-y-6">
           <div class="border-b border-slate-100 pb-4">
             <span class="text-xs font-bold uppercase tracking-wider text-cmeBlue-700">Tramitação Documental • Regimento Art. 23</span>
@@ -653,7 +660,6 @@
           </div>
         </div>
 
-        <!-- Right 5 cols: Checklist & Template -->
         <div class="lg:col-span-5 bg-white hc-card rounded-2xl border border-slate-200 p-6 shadow-sm space-y-4">
           <span class="text-xs font-bold uppercase tracking-wider text-cmeBlue-700">Preparação de Protocolo</span>
           <h3 class="text-xl font-bold text-slate-900">Checklist de Instrução Processual</h3>
@@ -670,7 +676,7 @@
         </div>
       </div>
 
-      <!-- Schools Registry: PPPs & Regimentos Escolares -->
+      <!-- Schools Registry -->
       <div class="bg-white hc-card rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-sm space-y-5">
         <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-slate-100 pb-4">
           <div>
@@ -864,7 +870,7 @@
             <span class="text-xs font-bold uppercase tracking-wider text-cmeGreen-700">Gestão da Secretaria Executiva</span>
             <h2 class="text-2xl font-extrabold text-slate-900 mt-1">Painel Administrativo do CME Juruá-AM</h2>
             <p class="text-sm text-slate-600 hc-muted">
-              Publique atos normativos, registre escolas com PPP/Regimento, atualize processos, divulgue notícias e gere o arquivo <code>index.html</code> atualizado para o GitHub Pages.
+              Publique atos normativos, registre escolas com PPP/Regimento, atualize processos, gerencie o Mural de notícias e a Agenda de reuniões.
             </p>
           </div>
           <div class="flex flex-wrap items-center gap-2">
@@ -912,7 +918,7 @@
           <div class="space-y-0.5">
             <p class="font-bold text-cmeBlue-900">Publicação ao vivo via Firebase</p>
             <p class="text-slate-700 hc-muted">
-              Tudo que você cadastra aqui (escolas, PPPs, Regimentos, Resoluções, Pareceres, Atas, notícias) é salvo diretamente no banco de dados do CME e aparece no site público na hora, para qualquer visitante. Não é preciso gerar ou reenviar o index.html ao GitHub depois de publicar um ato — isso só é necessário se você alterar o próprio layout do site.
+              Tudo que você cadastra ou exclui aqui (escolas, PPPs, Regimentos, Resoluções, Pareceres, Atas, notícias, avisos e agenda) é salvo diretamente no banco de dados do CME e atualizado no site público na hora.
             </p>
           </div>
           <span class="px-3 py-1.5 rounded-xl bg-white border border-cmeBlue-200 text-cmeBlue-900 font-bold shrink-0">
@@ -1068,7 +1074,7 @@
             </button>
           </form>
 
-          <!-- (b) Register / Update School (PPP & Regimento Escolar) -->
+          <!-- (b) Register / Update School -->
           <form id="admin-school-form" class="p-5 rounded-2xl border border-slate-200 bg-slate-50/60 space-y-3.5">
             <h3 class="font-bold text-slate-900 text-base flex items-center gap-2">
               <span class="w-2 h-2 rounded-full bg-emerald-700"></span>
@@ -1189,48 +1195,96 @@
             </button>
           </form>
 
-          <!-- (d) Publish News -->
-          <form id="admin-news-form" class="p-5 rounded-2xl border border-slate-200 bg-slate-50/60 space-y-3.5">
-            <h3 class="font-bold text-slate-900 text-base flex items-center gap-2">
-              <span class="w-2 h-2 rounded-full bg-emerald-600"></span>
-              <span>(d) Publicar Notícia ou Convocação</span>
-            </h3>
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-              <div>
-                <label for="adm-news-tag" class="block text-xs font-semibold text-slate-700 mb-1">Categoria</label>
-                <select id="adm-news-tag" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-sm">
-                  <option value="Comunicado Oficial">Comunicado Oficial</option>
-                  <option value="Convocação">Convocação</option>
-                  <option value="Formação e Debate">Formação e Debate</option>
-                  <option value="Audiência Pública">Audiência Pública</option>
-                </select>
+          <!-- (d) Publish News & Manage Mural -->
+          <div class="p-5 rounded-2xl border border-slate-200 bg-slate-50/60 space-y-4">
+            <form id="admin-news-form" class="space-y-3.5">
+              <h3 class="font-bold text-slate-900 text-base flex items-center gap-2">
+                <span class="w-2 h-2 rounded-full bg-emerald-600"></span>
+                <span>(d) Publicar Notícia, Aviso ou Convocação (Mural)</span>
+              </h3>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div>
+                  <label for="adm-news-tag" class="block text-xs font-semibold text-slate-700 mb-1">Categoria</label>
+                  <select id="adm-news-tag" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-sm">
+                    <option value="Comunicado Oficial">Comunicado Oficial</option>
+                    <option value="Convocação">Convocação</option>
+                    <option value="Formação e Debate">Formação e Debate</option>
+                    <option value="Audiência Pública">Audiência Pública</option>
+                  </select>
+                </div>
+                <div>
+                  <label for="adm-news-date" class="block text-xs font-semibold text-slate-700 mb-1">Data</label>
+                  <input id="adm-news-date" type="date" required
+                    class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-sm" />
+                </div>
               </div>
               <div>
-                <label for="adm-news-date" class="block text-xs font-semibold text-slate-700 mb-1">Data</label>
-                <input id="adm-news-date" type="date" required
+                <label for="adm-news-title" class="block text-xs font-semibold text-slate-700 mb-1">Título</label>
+                <input id="adm-news-title" type="text" required placeholder="Ex.: Convocação para Sessão Ordinária"
                   class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-sm" />
               </div>
-            </div>
-            <div>
-              <label for="adm-news-title" class="block text-xs font-semibold text-slate-700 mb-1">Título</label>
-              <input id="adm-news-title" type="text" required placeholder="Ex.: Convocação para Sessão Ordinária"
-                class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-sm" />
-            </div>
-            <div>
-              <label for="adm-news-body" class="block text-xs font-semibold text-slate-700 mb-1">Conteúdo</label>
-              <textarea id="adm-news-body" rows="3" required placeholder="Texto da notícia ou convocação..."
-                class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-sm"></textarea>
-            </div>
-            <button type="submit" class="w-full py-2.5 rounded-xl bg-cmeGreen-700 hover:bg-cmeGreen-800 text-white text-sm font-bold cursor-pointer">
-              Publicar no Mural
-            </button>
-          </form>
+              <div>
+                <label for="adm-news-body" class="block text-xs font-semibold text-slate-700 mb-1">Conteúdo</label>
+                <textarea id="adm-news-body" rows="3" required placeholder="Texto da notícia, aviso ou convocação..."
+                  class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-sm"></textarea>
+              </div>
+              <button type="submit" class="w-full py-2.5 rounded-xl bg-cmeGreen-700 hover:bg-cmeGreen-800 text-white text-sm font-bold cursor-pointer">
+                Publicar no Mural
+              </button>
+            </form>
 
-          <!-- (e) Respond Ombudsman -->
+            <div class="pt-3 border-t border-slate-200 space-y-2.5">
+              <div class="flex items-center justify-between">
+                <h4 class="text-xs font-bold uppercase tracking-wider text-slate-700">Gerenciar Avisos e Publicações do Mural</h4>
+                <span id="admin-news-count" class="text-[11px] font-semibold text-slate-500">0 itens</span>
+              </div>
+              <div id="admin-news-list" class="space-y-2 max-h-64 overflow-y-auto pr-1"></div>
+            </div>
+          </div>
+
+          <!-- (e) Manage Agenda Events (Reuniões e Sessões) -->
+          <div class="p-5 rounded-2xl border border-slate-200 bg-slate-50/60 space-y-4 lg:col-span-2">
+            <form id="admin-agenda-form" class="space-y-3.5">
+              <h3 class="font-bold text-slate-900 text-base flex items-center gap-2">
+                <span class="w-2 h-2 rounded-full bg-cmeBlue-600"></span>
+                <span>(e) Agendar / Excluir Reuniões e Eventos (Calendário)</span>
+              </h3>
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                <div>
+                  <label for="adm-agenda-date" class="block text-xs font-semibold text-slate-700 mb-1">Data / Horário</label>
+                  <input id="adm-agenda-date" type="text" required placeholder="Ex.: 27/12/2026 às 15h00"
+                    class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-sm" />
+                </div>
+                <div>
+                  <label for="adm-agenda-title" class="block text-xs font-semibold text-slate-700 mb-1">Título da Reunião / Evento</label>
+                  <input id="adm-agenda-title" type="text" required placeholder="Ex.: Sessão Ordinária do Plenário"
+                    class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-sm" />
+                </div>
+                <div>
+                  <label for="adm-agenda-place" class="block text-xs font-semibold text-slate-700 mb-1">Local</label>
+                  <input id="adm-agenda-place" type="text" required placeholder="Ex.: Auditório da SEMED Juruá-AM"
+                    class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-sm" />
+                </div>
+              </div>
+              <button type="submit" class="px-5 py-2.5 rounded-xl bg-cmeBlue-700 hover:bg-cmeBlue-800 text-white text-sm font-bold cursor-pointer">
+                Adicionar à Agenda
+              </button>
+            </form>
+
+            <div class="pt-3 border-t border-slate-200 space-y-2.5">
+              <div class="flex items-center justify-between">
+                <h4 class="text-xs font-bold uppercase tracking-wider text-slate-700">Eventos Cadastrados na Agenda</h4>
+                <span id="admin-agenda-count" class="text-[11px] font-semibold text-slate-500">0 eventos</span>
+              </div>
+              <div id="admin-agenda-list" class="grid grid-cols-1 md:grid-cols-2 gap-2.5 max-h-60 overflow-y-auto pr-1"></div>
+            </div>
+          </div>
+
+          <!-- (f) Respond Ombudsman -->
           <div class="p-5 rounded-2xl border border-slate-200 bg-slate-50/60 space-y-3.5 lg:col-span-2">
             <h3 class="font-bold text-slate-900 text-base flex items-center gap-2">
               <span class="w-2 h-2 rounded-full bg-amber-600"></span>
-              <span>(e) Responder Manifestações da Ouvidoria</span>
+              <span>(f) Responder Manifestações da Ouvidoria</span>
             </h3>
             <p class="text-xs text-slate-600">
               Registre resposta oficial da Secretaria Executiva para protocolos enviados pela comunidade:
@@ -1305,7 +1359,7 @@
       <div class="space-y-1 text-xs text-sky-200">
         <p class="font-bold text-white uppercase tracking-wider">Transparência e Dados</p>
         <p>Articulação: SEMED Juruá • CACS/FUNDEB • APMC • Conselho Tutelar</p>
-        <p>Persistência local ativa com suporte a exportação JSON/CSV e geração de index.html.</p>
+        <p>Persistência em tempo real via Firebase Realtime Database.</p>
       </div>
     </div>
   </footer>
@@ -1316,8 +1370,7 @@
 
       const DARK_MODE_KEY = "cme_jurua_am_dark_mode_v1";
 
-      // ======= CONFIGURAÇÃO DO FIREBASE (preencha com os dados do SEU projeto) =======
-      // Firebase Console > Configurações do projeto > Seus aplicativos > SDK setup and configuration
+      // ======= CONFIGURAÇÃO DO FIREBASE =======
       const firebaseConfig = {
         apiKey: "AIzaSyAvEEv-yVM7alrSZIdT-9HE0ceztPlQdhE",
         authDomain: "cme-jurua.firebaseapp.com",
@@ -1328,8 +1381,7 @@
         appId: "1:374854203839:web:49b6b9f71c257b4958090a"
       };
 
-      // ======= CONFIGURAÇÃO DO CLOUDINARY (upload de PDFs, plano gratuito) =======
-      // Cloudinary > Settings > Upload > Upload presets (crie um preset "unsigned")
+      // ======= CONFIGURAÇÃO DO CLOUDINARY =======
       const CLOUDINARY_CLOUD_NAME = "b9avmnwy";
       const CLOUDINARY_UPLOAD_PRESET = "cme_jurua_docs";
 
@@ -1345,7 +1397,6 @@
         console.error("Firebase não configurado corretamente:", err);
       }
 
-      // Embedded SVG data URI for the official CME Juruá-AM emblem
       const OFFICIAL_CME_LOGO_DATA_URI =
         "data:image/svg+xml;charset=utf-8," +
         encodeURIComponent(`
@@ -1383,7 +1434,6 @@
         </svg>
         `);
 
-      // Official institutional baseline state derived from Lei 297/2003, Lei 367/2009, and Regimento Interno (2011)
       function getDefaultState() {
         return {
           logoUrl: OFFICIAL_CME_LOGO_DATA_URI,
@@ -1529,10 +1579,8 @@
         };
       }
 
-      // Estado local: espelha o que está no Firebase Realtime Database.
-      // Nunca é gravado diretamente — toda escrita vai para o Firebase, e os
-      // listeners abaixo atualizam `state` e re-renderizam quando os dados mudam.
       let state = getDefaultState();
+      let activeMuralTag = "Todos";
 
       function objectToSortedArray(obj, sortFn) {
         if (!obj) return [];
@@ -1828,6 +1876,81 @@
         showToast("Arquivo .TXT baixado.");
       });
 
+      // Mural filter buttons on Home
+      document.querySelectorAll(".mural-filter-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          activeMuralTag = btn.dataset.tag || "Todos";
+          document.querySelectorAll(".mural-filter-btn").forEach((b) => {
+            b.className = "mural-filter-btn px-3 py-1 rounded-full text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 cursor-pointer transition";
+          });
+          btn.className = "mural-filter-btn px-3 py-1 rounded-full text-xs font-bold bg-cmeGreen-700 text-white cursor-pointer transition";
+          renderHomeMural();
+        });
+      });
+
+      function renderHomeMural() {
+        const newsBox = document.getElementById("home-news-list");
+        if (!newsBox) return;
+        const filtered = activeMuralTag === "Todos"
+          ? state.news
+          : state.news.filter((n) => n.tag === activeMuralTag);
+
+        if (!filtered.length) {
+          newsBox.innerHTML = `<div class="p-6 rounded-xl border border-dashed border-slate-300 bg-slate-50/50 text-center text-xs sm:text-sm text-slate-600">${
+            activeMuralTag === "Todos"
+              ? "Nenhum comunicado, notícia ou convocação publicado no mural até o momento."
+              : `Nenhuma publicação encontrada na categoria "${escapeHtml(activeMuralTag)}".`
+          }</div>`;
+          return;
+        }
+
+        newsBox.innerHTML = filtered
+          .slice(0, 6)
+          .map((n, idx) => {
+            const isFeatured = idx === 0 && activeMuralTag === "Todos";
+            const badgeTone =
+              n.tag === "Convocação"
+                ? "bg-amber-100 text-amber-900"
+                : n.tag === "Audiência Pública"
+                ? "bg-cmeBlue-100 text-cmeBlue-900"
+                : "bg-cmeGreen-100 text-cmeGreen-800";
+
+            return `
+              <article data-news-id="${escapeHtml(n.id)}"
+                class="mural-card-item p-4 rounded-xl border transition cursor-pointer space-y-2 ${
+                  isFeatured
+                    ? "border-cmeGreen-300 bg-cmeGreen-50/50 hover:border-cmeGreen-500 shadow-xs"
+                    : "border-slate-200/90 bg-slate-50/50 hover:border-cmeBlue-300"
+                }">
+                <div class="flex items-center justify-between gap-2 text-xs">
+                  <div class="flex items-center gap-1.5 flex-wrap">
+                    ${isFeatured ? `<span class="px-2 py-0.5 rounded font-extrabold bg-cmeGreen-700 text-white uppercase tracking-wide text-[10px]">Destaque</span>` : ""}
+                    <span class="px-2 py-0.5 rounded font-bold ${badgeTone}">${escapeHtml(n.tag)}</span>
+                  </div>
+                  <span class="text-slate-500 font-medium">${escapeHtml(formatDateBr(n.date))}</span>
+                </div>
+                <h4 class="font-bold text-slate-900 text-sm sm:text-base">${escapeHtml(n.title)}</h4>
+                <p class="text-xs sm:text-sm text-slate-600 hc-muted line-clamp-3 leading-relaxed">${escapeHtml(n.body)}</p>
+                <p class="text-[11px] font-bold text-cmeBlue-700 pt-0.5">Ler aviso completo →</p>
+              </article>
+            `;
+          })
+          .join("");
+
+        document.querySelectorAll(".mural-card-item").forEach((card) => {
+          card.addEventListener("click", () => {
+            const item = state.news.find((x) => x.id === card.dataset.newsId);
+            if (!item) return;
+            openDetailModal({
+              badge: item.tag || "Mural Institucional",
+              title: item.title,
+              meta: `Publicado em ${formatDateBr(item.date)} | CME Juruá-AM`,
+              body: item.body
+            });
+          });
+        });
+      }
+
       // Render Home
       function renderHome() {
         const kpiContainer = document.getElementById("home-kpis");
@@ -1872,33 +1995,14 @@
           )
           .join("");
 
-        const newsBox = document.getElementById("home-news-list");
-        if (!state.news.length) {
-          newsBox.innerHTML = `<div class="p-4 rounded-xl border border-slate-200 text-xs text-slate-600">Nenhum comunicado ou convocação publicado até o momento. Utilize o Painel Administrativo para publicar.</div>`;
-        } else {
-          newsBox.innerHTML = state.news
-            .slice(0, 3)
-            .map(
-              (n) => `
-              <article class="p-4 rounded-xl border border-slate-200/90 hover:border-cmeBlue-300 bg-slate-50/50 transition space-y-1.5">
-                <div class="flex items-center justify-between gap-2 text-xs">
-                  <span class="px-2 py-0.5 rounded font-bold bg-cmeGreen-100 text-cmeGreen-800">${escapeHtml(n.tag)}</span>
-                  <span class="text-slate-500">${escapeHtml(formatDateBr(n.date))}</span>
-                </div>
-                <h4 class="font-bold text-slate-900 text-sm">${escapeHtml(n.title)}</h4>
-                <p class="text-xs text-slate-600 hc-muted line-clamp-2">${escapeHtml(n.body)}</p>
-              </article>
-            `
-            )
-            .join("");
-        }
+        renderHomeMural();
 
         const agendaBox = document.getElementById("home-agenda-list");
         if (!state.agenda.length) {
           agendaBox.innerHTML = `<div class="p-4 rounded-xl border border-slate-200 text-xs text-slate-600">Nenhuma reunião ou audiência agendada no calendário no momento.</div>`;
         } else {
           agendaBox.innerHTML = state.agenda
-            .slice(0, 3)
+            .slice(0, 4)
             .map(
               (a) => `
               <div class="p-3.5 rounded-xl border border-slate-200 bg-cmeBlue-50/40 space-y-1">
@@ -1953,7 +2057,7 @@
         });
       });
 
-      // Render Schools Directory (PPPs & Regimentos Escolares)
+      // Render Schools Directory
       function renderSchoolsDirectory() {
         const filterEl = document.getElementById("schools-approval-filter");
         const badgeEl = document.getElementById("schools-count-badge");
@@ -2301,7 +2405,7 @@
                     <span class="text-slate-500">${escapeHtml(formatDateBr(n.date))}</span>
                   </div>
                   <h3 class="text-lg font-bold text-slate-900">${escapeHtml(n.title)}</h3>
-                  <p class="text-sm text-slate-700 leading-relaxed">${escapeHtml(n.body)}</p>
+                  <p class="text-sm text-slate-700 leading-relaxed whitespace-pre-line">${escapeHtml(n.body)}</p>
                 </article>
               `
               )
@@ -2384,7 +2488,7 @@
         `;
       });
 
-      // Logo Upload / Reset in Admin (gravado direto no Firebase)
+      // Logo Upload / Reset in Admin
       document.getElementById("input-logo-upload").addEventListener("change", (e) => {
         const file = e.target.files && e.target.files[0];
         if (!file) return;
@@ -2404,7 +2508,6 @@
           .catch(() => showToast("Não foi possível restaurar a logo.", "error"));
       });
 
-      // Slug utilitário para gerar chaves estáveis no Firebase a partir de nomes/códigos
       function slugify(str) {
         return String(str || "")
           .normalize("NFD")
@@ -2414,7 +2517,7 @@
           .replace(/(^-|-$)/g, "") || ("item-" + Date.now());
       }
 
-      // Upload de PDF para o Cloudinary (plano gratuito, sem necessidade de Firebase Storage pago)
+      // Upload de PDF para o Cloudinary
       function uploadPdfToCloudinary(file, statusEl, targetInput) {
         if (!file) return;
         if (file.type !== "application/pdf") {
@@ -2585,6 +2688,20 @@
           .catch(() => showToast("Não foi possível publicar a notícia.", "error"));
       });
 
+      document.getElementById("admin-agenda-form").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const date = document.getElementById("adm-agenda-date").value.trim();
+        const title = document.getElementById("adm-agenda-title").value.trim();
+        const place = document.getElementById("adm-agenda-place").value.trim();
+
+        db.ref("agenda").push({ date, title, place })
+          .then(() => {
+            e.target.reset();
+            showToast("Evento adicionado à agenda.");
+          })
+          .catch(() => showToast("Não foi possível salvar o evento na agenda.", "error"));
+      });
+
       document.getElementById("admin-kpi-form").addEventListener("submit", (e) => {
         e.preventDefault();
         const meetings = Number(document.getElementById("adm-kpi-meetings").value);
@@ -2597,6 +2714,90 @@
           .catch(() => showToast("Não foi possível salvar o indicador.", "error"));
       });
 
+      // Render Admin News List with Delete button
+      function renderAdminNews() {
+        const listEl = document.getElementById("admin-news-list");
+        const countEl = document.getElementById("admin-news-count");
+        if (!listEl || !countEl) return;
+        countEl.textContent = `${state.news.length} ${state.news.length === 1 ? "item" : "itens"}`;
+
+        if (!state.news.length) {
+          listEl.innerHTML = `<p class="text-xs text-slate-500">Nenhuma publicação cadastrada no mural.</p>`;
+          return;
+        }
+
+        listEl.innerHTML = state.news
+          .map(
+            (n) => `
+            <div class="p-3 rounded-xl bg-white border border-slate-200 flex items-start justify-between gap-3 text-xs">
+              <div class="min-w-0">
+                <div class="flex items-center gap-1.5 flex-wrap">
+                  <span class="px-1.5 py-0.5 rounded bg-cmeGreen-100 text-cmeGreen-800 font-bold">${escapeHtml(n.tag)}</span>
+                  <span class="text-slate-500">${escapeHtml(formatDateBr(n.date))}</span>
+                </div>
+                <p class="font-bold text-slate-900 mt-1 truncate">${escapeHtml(n.title)}</p>
+              </div>
+              <button type="button" data-news-key="${escapeHtml(n.id)}"
+                class="btn-delete-news px-2.5 py-1.5 rounded-lg bg-red-50 hover:bg-red-100 text-red-700 border border-red-200 font-bold shrink-0 cursor-pointer">
+                Excluir
+              </button>
+            </div>
+          `
+          )
+          .join("");
+
+        document.querySelectorAll(".btn-delete-news").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const key = btn.dataset.newsKey;
+            if (!confirm("Tem certeza que deseja excluir este aviso/notícia do mural?")) return;
+            db.ref("news/" + key).remove()
+              .then(() => showToast("Aviso excluído do mural."))
+              .catch(() => showToast("Não foi possível excluir o aviso.", "error"));
+          });
+        });
+      }
+
+      // Render Admin Agenda List with Delete button
+      function renderAdminAgenda() {
+        const listEl = document.getElementById("admin-agenda-list");
+        const countEl = document.getElementById("admin-agenda-count");
+        if (!listEl || !countEl) return;
+        countEl.textContent = `${state.agenda.length} ${state.agenda.length === 1 ? "evento" : "eventos"}`;
+
+        if (!state.agenda.length) {
+          listEl.innerHTML = `<p class="text-xs text-slate-500">Nenhum evento cadastrado na agenda.</p>`;
+          return;
+        }
+
+        listEl.innerHTML = state.agenda
+          .map(
+            (a) => `
+            <div class="p-3 rounded-xl bg-white border border-slate-200 flex items-start justify-between gap-3 text-xs">
+              <div class="min-w-0">
+                <p class="font-bold text-cmeBlue-800">${escapeHtml(a.date)}</p>
+                <p class="font-bold text-slate-900 truncate">${escapeHtml(a.title)}</p>
+                <p class="text-slate-600 truncate">${escapeHtml(a.place)}</p>
+              </div>
+              <button type="button" data-agenda-key="${escapeHtml(a.id)}"
+                class="btn-delete-agenda px-2.5 py-1.5 rounded-lg bg-red-50 hover:bg-red-100 text-red-700 border border-red-200 font-bold shrink-0 cursor-pointer">
+                Excluir
+              </button>
+            </div>
+          `
+          )
+          .join("");
+
+        document.querySelectorAll(".btn-delete-agenda").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const key = btn.dataset.agendaKey;
+            if (!confirm("Tem certeza que deseja excluir este evento da agenda?")) return;
+            db.ref("agenda/" + key).remove()
+              .then(() => showToast("Evento excluído da agenda."))
+              .catch(() => showToast("Não foi possível excluir o evento.", "error"));
+          });
+        });
+      }
+
       function renderAdminOmbudsman() {
         const box = document.getElementById("admin-ombudsman-list");
         if (!state.ombudsman.length) {
@@ -2605,7 +2806,7 @@
         }
         box.innerHTML = state.ombudsman
           .map(
-            (o, idx) => `
+            (o) => `
             <div class="p-3 rounded-xl bg-white border border-slate-200 space-y-2 text-xs">
               <div class="flex items-center justify-between gap-2">
                 <span class="font-bold text-cmeBlue-800">${escapeHtml(o.protocol)} • ${escapeHtml(o.category)}</span>
@@ -2671,8 +2872,6 @@
         showToast("Atos normativos exportados em CSV.");
       });
 
-      // Importar um backup JSON (de "Exportar JSON") de volta para o Firebase.
-      // Útil para migrar dados antigos (ex.: os atos que já existiam no HTML anterior).
       function arrayToKeyedObject(arr, keyFn) {
         const out = {};
         (arr || []).forEach((item) => {
@@ -2708,8 +2907,6 @@
         e.target.value = "";
       });
 
-      // Grava os dados institucionais padrão (leis, regimento, composição, eixos de
-      // monitoramento) no Firebase. Seguro de repetir: sobrescreve só essas chaves.
       document.getElementById("btn-seed-defaults").addEventListener("click", () => {
         const defaults = getDefaultState();
         const updates = {
@@ -2732,6 +2929,8 @@
         renderProcesses(document.getElementById("process-query").value);
         renderMonitoring();
         renderNewsAndAgendaPage();
+        renderAdminNews();
+        renderAdminAgenda();
         renderAdminOmbudsman();
       }
 
@@ -2792,7 +2991,6 @@
         document.getElementById("admin-login-form").addEventListener("submit", (e) => e.preventDefault());
       }
 
-      // Initialize
       renderChecklist();
       renderAll();
       if (firebaseReady) {
